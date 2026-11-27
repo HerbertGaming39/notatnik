@@ -26,8 +26,8 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           make
-          ./lesson-os --version
-          ./lesson-os --status
+          ./notatnik --version
+          ./notatnik --status
 
       - name: Build the live ISO
         env:
@@ -36,12 +36,12 @@ jobs:
 
       - name: Package the portable build
         run: |
-          VERSION=$(sed -n 's/^#define LESSON_OS_VERSION "\(.*\)"$/\1/p' src/version.h)
-          mkdir -p dist/lesson-os-$VERSION
-          cp lesson-os README.md LICENSE CHANGELOG.md lesson-os.cbp dist/lesson-os-$VERSION/
-          cp -a lessons src Makefile tools dist/lesson-os-$VERSION/
-          tar -C dist -czf dist/lesson-os-$VERSION-linux-x86_64.tar.gz lesson-os-$VERSION
-          cp build/lesson-os-$VERSION-amd64.iso dist/
+          VERSION=$(sed -n 's/^#define NOTATNIK_VERSION "\(.*\)"$/\1/p' src/version.h)
+          mkdir -p dist/notatnik-$VERSION
+          cp notatnik README.md LICENSE CHANGELOG.md notatnik.cbp dist/notatnik-$VERSION/
+          cp -a lessons src Makefile tools dist/notatnik-$VERSION/
+          tar -C dist -czf dist/notatnik-$VERSION-linux-x86_64.tar.gz notatnik-$VERSION
+          cp build/notatnik-$VERSION-amd64.iso dist/
           sha256sum dist/*.iso dist/*.tar.gz > dist/SHA256SUMS
 
       - name: Publish the release
@@ -57,5 +57,5 @@ jobs:
       - name: Keep the ISO as a build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: lesson-os-iso
-          path: dist/lesson-os-*-amd64.iso
+          name: notatnik-iso
+          path: dist/notatnik-*-amd64.iso
