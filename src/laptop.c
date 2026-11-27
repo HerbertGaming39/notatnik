@@ -18,7 +18,7 @@ static int g_root_ready = 0;
 static const char *sysroot(void)
 {
     if (!g_root_ready) {
-        const char *env = getenv("LESSON_OS_SYSROOT");
+        const char *env = getenv("NOTATNIK_SYSROOT");
         g_root[0] = '\0';
         if (env && *env) {
             size_t length = strlen(env);
@@ -454,7 +454,7 @@ void laptop_read(LaptopStatus *status)
     status->charge_start = -1;
     status->charge_end = -1;
 
-    const char *override = getenv("LESSON_OS_BATTERY");
+    const char *override = getenv("NOTATNIK_BATTERY");
     if (override && *override) {
         int value = atoi(override);
         if (value > 0) {

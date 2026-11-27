@@ -1,5 +1,5 @@
-#ifndef LESSON_OS_UTIL_H
-#define LESSON_OS_UTIL_H
+#ifndef NOTATNIK_UTIL_H
+#define NOTATNIK_UTIL_H
 
 #include <stddef.h>
 #include <stdint.h>

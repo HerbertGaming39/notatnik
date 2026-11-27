@@ -1,5 +1,5 @@
 # build output
-lesson-os
+notatnik
 build/
 obj/
 *.o

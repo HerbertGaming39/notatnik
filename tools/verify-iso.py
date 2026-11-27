@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a Lesson OS ISO without booting it.
+"""Check a Notatnik ISO without booting it, including that it is silent.
 
 Usage: verify-iso.py IMAGE.iso [KERNEL] [INITRAMFS] [ISOLINUX_BIN]
 
@@ -145,10 +145,14 @@ def main(argv):
     packed = gzip.decompress(initrd_bytes)
     if b"TRAILER!!!" not in packed:
         raise SystemExit("initramfs is not a cpio archive")
-    for required in (b"./init", b"./opt/lesson-os/lesson-os", b"./opt/lesson-os/lessons/"):
+    for required in (b"./init", b"./opt/notatnik/notatnik", b"./opt/notatnik/lessons/",
+                     b"./etc/modprobe.d/silence.conf"):
         if required not in packed:
             raise SystemExit("initramfs is missing %s" % required.decode())
-    print("initramfs: cpio ok, %d bytes unpacked" % len(packed))
+    for forbidden in (b"pcspkr.ko", b"snd-pcsp.ko", b"snd-hda-intel.ko", b"snd-hda-codec.ko"):
+        if forbidden in packed:
+            raise SystemExit("initramfs contains sound support: %s" % forbidden.decode())
+    print("initramfs: cpio ok, %d bytes unpacked, no sound modules" % len(packed))
 
     if initramfs:
         source = gzip.decompress(open(initramfs, "rb").read())

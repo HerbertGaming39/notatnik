@@ -3,14 +3,14 @@ CFLAGS ?= -std=c11 -O2 -Wall -Wextra -Isrc
 CFLAGS += -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=700
 
 # Repository the update check asks for its newest release.
-REPO ?= HerbertGaming39/lesson-os
-CFLAGS += -DLESSON_OS_REPO=\"$(REPO)\"
+REPO ?= HerbertGaming39/notatnik
+CFLAGS += -DNOTATNIK_REPO=\"$(REPO)\"
 LDFLAGS ?=
 
 SOURCES := $(wildcard src/*.c)
 OBJECTS := $(SOURCES:.c=.o)
-TARGET := lesson-os
-STATIC_TARGET := build/lesson-os-static
+TARGET := notatnik
+STATIC_TARGET := build/notatnik-static
 
 .PHONY: all clean run iso static
 

@@ -1,5 +1,5 @@
-#ifndef LESSON_OS_TERM_H
-#define LESSON_OS_TERM_H
+#ifndef NOTATNIK_TERM_H
+#define NOTATNIK_TERM_H
 
 #include <stdint.h>
 #include <termios.h>

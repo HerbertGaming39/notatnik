@@ -1,5 +1,5 @@
-#ifndef LESSON_OS_LAPTOP_H
-#define LESSON_OS_LAPTOP_H
+#ifndef NOTATNIK_LAPTOP_H
+#define NOTATNIK_LAPTOP_H
 
 #include <stdio.h>
 
@@ -35,8 +35,8 @@ typedef struct {
 
 /* Reads battery, AC, thermal, fan and backlight state. Never fails: unknown
    values stay -1 and known is 0 when no battery is reported.
-   LESSON_OS_SYSROOT prefixes every /sys and /proc path (useful for tests).
-   LESSON_OS_BATTERY=82 or 82,charging forces a battery reading. */
+   NOTATNIK_SYSROOT prefixes every /sys and /proc path (useful for tests).
+   NOTATNIK_BATTERY=82 or 82,charging forces a battery reading. */
 void laptop_read(LaptopStatus *status);
 
 /* "charging", "discharging", "full", "not charging", "unknown" */
@@ -45,7 +45,7 @@ const char *laptop_power_word(const LaptopStatus *status);
 /* Short text for the top bar, e.g. "82% · 2h 10m left". */
 const char *laptop_summary(const LaptopStatus *status, char *buffer, size_t size);
 
-/* Multi line report, used by "lesson-os --status" and the status command. */
+/* Multi line report, used by "notatnik --status" and the status command. */
 void laptop_report(const LaptopStatus *status, FILE *out);
 
 /* Moves the screen backlight by delta steps (negative is darker).

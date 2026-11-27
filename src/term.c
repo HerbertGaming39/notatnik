@@ -206,7 +206,7 @@ int term_start(Term *term)
     setlocale(LC_ALL, "");
 
     const char *term_name = getenv("TERM");
-    const char *colors = getenv("LESSON_OS_COLORS");
+    const char *colors = getenv("NOTATNIK_COLORS");
     if ((colors && strcmp(colors, "16") == 0) ||
         (term_name && (strcmp(term_name, "linux") == 0 || strcmp(term_name, "cons25") == 0))) {
         term->basic16 = 1;

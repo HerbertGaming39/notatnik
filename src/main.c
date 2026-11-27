@@ -699,8 +699,8 @@ static void draw_top_bar(App *app)
     int width = app->term.width;
 
     term_fill(&app->term, 0, 0, width, theme.ink, theme.panel);
-    term_puts(&app->term, 2, 0, width - 2, "LESSON OS", theme.accent, theme.panel, 1);
-    int brand_width = text_width("LESSON OS");
+    term_puts(&app->term, 2, 0, width - 2, "NOTATNIK", theme.accent, theme.panel, 1);
+    int brand_width = text_width("NOTATNIK");
     term_puts(&app->term, 2 + brand_width + 2, 0, width - brand_width - 4, app->clock_text,
               theme.soft, theme.panel, 0);
 
@@ -924,7 +924,7 @@ static void draw_help(App *app)
     for (int y = 0; y < height; y++) term_fill(&app->term, 0, y, width, theme.ink, theme.panel);
 
     const char *lines[] = {
-        "LESSON OS — prosty program do pisania",
+        "NOTATNIK — prosty program do pisania",
         "",
         "Piszesz zaraz po włączeniu. Nic nie trzeba ustawiać.",
         "Gdy zapiszesz, tekst trafia do folderu lessons/,",
@@ -1264,7 +1264,7 @@ static void handle_help_key(App *app, Key key)
 
 static char *state_path(void)
 {
-    return home_file(".config/lesson-os/state");
+    return home_file(".config/notatnik/state");
 }
 
 static void load_state(App *app)
@@ -1315,13 +1315,13 @@ static void init_app(App *app)
 
 static void print_usage(FILE *out)
 {
-    fprintf(out, "Lesson OS %s - a simple writing program for laptops.\n\n", LESSON_OS_VERSION);
+    fprintf(out, "Notatnik %s - a simple writing program for laptops.\n\n", NOTATNIK_VERSION);
     fprintf(out, "Usage:\n");
-    fprintf(out, "  lesson-os            start writing\n");
-    fprintf(out, "  lesson-os --status   battery, AC, thermal and fan report\n");
-    fprintf(out, "  lesson-os --update   check GitHub for a newer release\n");
-    fprintf(out, "  lesson-os --version  print the version\n");
-    fprintf(out, "  lesson-os --help     this text\n\n");
+    fprintf(out, "  notatnik           start writing\n");
+    fprintf(out, "  notatnik --status  battery, AC, thermal and fan report\n");
+    fprintf(out, "  notatnik --update  check GitHub for a newer release\n");
+    fprintf(out, "  notatnik --version print the version\n");
+    fprintf(out, "  notatnik --help    this text\n\n");
     fprintf(out, "Texts are saved in lessons/ under a name taken from your first words.\n");
 }
 
@@ -1330,7 +1330,7 @@ static int run_flags(int argc, char **argv)
     for (int i = 1; i < argc; i++) {
         const char *argument = argv[i];
         if (strcmp(argument, "--version") == 0 || strcmp(argument, "-v") == 0) {
-            printf("Lesson OS %s\n", LESSON_OS_VERSION);
+            printf("Notatnik %s\n", NOTATNIK_VERSION);
             return 0;
         }
         if (strcmp(argument, "--help") == 0 || strcmp(argument, "-h") == 0) {
@@ -1340,7 +1340,7 @@ static int run_flags(int argc, char **argv)
         if (strcmp(argument, "--status") == 0) {
             LaptopStatus status;
             laptop_read(&status);
-            printf("Lesson OS %s\n", LESSON_OS_VERSION);
+            printf("Notatnik %s\n", NOTATNIK_VERSION);
             laptop_report(&status, stdout);
             return 0;
         }
@@ -1366,7 +1366,7 @@ int main(int argc, char **argv)
     init_app(&app);
 
     if (!term_start(&app.term)) {
-        fprintf(stderr, "Lesson OS needs a real terminal (raw mode failed).\n");
+        fprintf(stderr, "Notatnik needs a real terminal (raw mode failed).\n");
         return 1;
     }
 

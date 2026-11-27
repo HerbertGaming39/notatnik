@@ -1,16 +1,16 @@
-# Lesson OS
+# Notatnik
 
 A laptop with one program on it: a calm, full-screen text window for writing.
 No menus, no account, no browser, no notifications. Write in Polish, press
 Ctrl+S, and the text saves itself under a name made from your first words.
 
-Lesson OS is a single C program with no dependencies beyond libc. It runs in any
+Notatnik is a single C program with no dependencies beyond libc. It runs in any
 terminal, in Code::Blocks, on a ThinkPad, or straight off the bootable ISO in the
 releases page.
 
 ```
 +------------------------------------------------------------------+
-| LESSON OS  18:43                                87% . 3h 12m left |
+| NOTATNIK  18:43                                87% . 3h 12m left |
 | Mój pierwszy list                      0001-moj-pierwszy.txt .   |
 |                                                                  |
 | Kiedy wracam do domu, siadam przy oknie i patrzę na podwórko.    |
@@ -55,14 +55,14 @@ Typing works the way your terminal or laptop does it:
 Needs a C compiler and `make`:
 
 ```sh
-make            # builds ./lesson-os
+make            # builds ./notatnik
 make run        # builds and starts it
 ```
 
 Run it from the folder that contains `lessons/`, because texts are found
 relative to the working directory.
 
-Code::Blocks users can open `lesson-os.cbp` (Debug and Release targets, GCC,
+Code::Blocks users can open `notatnik.cbp` (Debug and Release targets, GCC,
 working directory `.`).
 
 ## Keys
@@ -86,7 +86,7 @@ to writing, `Q` quits.
 
 ## Laptop and ThinkPad support
 
-`lesson-os --status` prints what the machine reports, and the top bar always
+`notatnik --status` prints what the machine reports, and the top bar always
 shows the battery. This is read straight from the kernel, so it works on a bare
 console with no desktop environment:
 
@@ -105,26 +105,26 @@ On battery the screen refresh slows down to once a second to save power.
 Two environment variables help when testing or when the hardware is odd:
 
 ```sh
-LESSON_OS_BATTERY=82          # pretend the battery is at 82%
-LESSON_OS_BATTERY=82,charging # pretend it is charging
-LESSON_OS_SYSROOT=/tmp/fake   # read /sys and /proc from another root
+NOTATNIK_BATTERY=82          # pretend the battery is at 82%
+NOTATNIK_BATTERY=82,charging # pretend it is charging
+NOTATNIK_SYSROOT=/tmp/fake   # read /sys and /proc from another root
 ```
 
 ## Updates
 
 ```sh
-lesson-os --update
+notatnik --update
 ```
 
-asks GitHub for the newest release of `LESSON_OS_REPO` (set in `src/version.h`,
-override with `LESSON_OS_REPO=owner/name`) and compares it with the version
+asks GitHub for the newest release of `NOTATNIK_REPO` (set in `src/version.h`,
+override with `NOTATNIK_REPO=owner/name`) and compares it with the version
 this binary was built from. It only reads the public releases API: no account,
 no upload, no telemetry.
 
 ## Live ISO
 
-`make iso` builds `build/lesson-os-<version>-amd64.iso`, a bootable image with
-Lesson OS as the only thing on it. Boot it from a USB stick or a virtual
+`make iso` builds `build/notatnik-<version>-amd64.iso`, a bootable image with
+Notatnik as the only thing on it. Boot it from a USB stick or a virtual
 machine: it starts in text mode, runs the writing program, and powers off when
 you quit.
 
@@ -134,7 +134,10 @@ you quit.
 - Polish keyboard layout and a Latin-2 console font are loaded before the
   program starts, so AltGr + letter writes ą ć ę ł ń ó ś ź ż
 - battery, AC, ThinkPad ACPI, USB storage, FAT and ext4 are loaded at boot
-- label a USB stick `LESSONOS` and your texts are saved on it between boots;
+- the image is silent: no audio module, no sound card driver, and the PC
+  speaker and console bell are blocked, so the machine never beeps or plays
+  anything
+- label a USB stick `NOTATNIK` and your texts are saved on it between boots;
   without one the session lives in memory and disappears at power off
 
 The ISO build downloads a pinned Debian kernel, Alpine busybox, syslinux and the

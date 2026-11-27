@@ -1,24 +1,24 @@
 #!/bin/sh
-# Build the bootable Lesson OS live ISO.
+# Build the bootable Notatnik live ISO.
 #
 #   sh tools/build-iso.sh            (or: make iso)
 #
 # Needs: make, gcc, python3 with pycdlib (pip install pycdlib), curl and tar.
 # Downloads a pinned Debian kernel, Alpine busybox and the syslinux bootloader
-# into build/cache once, then builds build/lesson-os-<version>-amd64.iso.
+# into build/cache once, then builds build/notatnik-<version>-amd64.iso.
 
 set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-VERSION=$(sed -n 's/^#define LESSON_OS_VERSION "\([^"]*\)"/\1/p' "$ROOT/src/version.h")
+VERSION=$(sed -n 's/^#define NOTATNIK_VERSION "\([^"]*\)"/\1/p' "$ROOT/src/version.h")
 if [ -z "$VERSION" ]; then
-    echo "cannot read LESSON_OS_VERSION from src/version.h" >&2
+    echo "cannot read NOTATNIK_VERSION from src/version.h" >&2
     exit 1
 fi
 
 CACHE=${CACHE_DIR:-$ROOT/build/cache}
 WORK=${WORK_DIR:-$ROOT/build/iso}
-OUT=${OUT:-$ROOT/build/lesson-os-$VERSION-amd64.iso}
+OUT=${OUT:-$ROOT/build/notatnik-$VERSION-amd64.iso}
 
 KERNEL_DEB=linux-image-6.1.0-50-amd64_6.1.176-1_amd64.deb
 KERNEL_URL=http://deb.debian.org/debian/pool/main/l/linux-signed-amd64/$KERNEL_DEB
@@ -81,14 +81,28 @@ if [ ! -f "$VMLINUZ" ] || [ ! -d "$MODULES_DIR" ]; then
     exit 1
 fi
 
-echo "building lesson-os $VERSION"
+echo "building notatnik $VERSION"
 make -C "$ROOT" -s
 make -C "$ROOT" -s static
 
 IR="$WORK/initramfs"
 mkdir -p "$IR/bin" "$IR/etc" "$IR/proc" "$IR/sys" "$IR/dev" "$IR/tmp" "$IR/run" \
-         "$IR/var/log" "$IR/root" "$IR/opt/lesson-os" "$IR/lib/modules" \
+         "$IR/var/log" "$IR/root" "$IR/opt/notatnik" "$IR/lib/modules" \
+         "$IR/etc/modprobe.d" \
          "$IR/usr/share/kbd/keymaps" "$IR/usr/share/kbd/consolefonts" "$IR/usr/share/kbd/unimaps"
+
+# This machine is silent on purpose: no sound card driver is ever loaded and
+# the PC speaker is blocked, so nothing can beep or play audio.
+cat > "$IR/etc/modprobe.d/silence.conf" <<'SILENCE'
+blacklist pcspkr
+blacklist snd
+blacklist snd_pcsp
+blacklist snd_hda_intel
+blacklist snd_hda_codec
+blacklist snd_hda_codec_realtek
+blacklist snd_hda_codec_generic
+install pcspkr /bin/true
+SILENCE
 
 cp "$WORK/busybox/bin/busybox.static" "$IR/bin/busybox"
 chmod 755 "$IR/bin/busybox"
@@ -108,7 +122,7 @@ gzip -dc "$WORK/kbdmisc/usr/share/consolefonts/lat2a-16.psfu.gz" > "$IR/usr/shar
 "$PYTHON" - "$IR/usr/share/kbd/unimaps/lat2.uni" <<'PY'
 import sys
 
-lines = ["# Lesson OS Latin-2 console font: font position -> unicode"]
+lines = ["# Notatnik Latin-2 console font: font position -> unicode"]
 for byte in range(0x20, 0x7F):
     lines.append("0x%03X U+%04X" % (byte, byte))
 for byte in range(0xA0, 0x100):
@@ -118,9 +132,9 @@ with open(sys.argv[1], "w") as handle:
 PY
 chmod 755 "$IR/bin/loadkeys" "$IR/bin/setfont"
 
-cp "$ROOT/build/lesson-os-static" "$IR/opt/lesson-os/lesson-os"
-chmod 755 "$IR/opt/lesson-os/lesson-os"
-cp -a "$ROOT/lessons" "$IR/opt/lesson-os/lessons"
+cp "$ROOT/build/notatnik-static" "$IR/opt/notatnik/notatnik"
+chmod 755 "$IR/opt/notatnik/notatnik"
+cp -a "$ROOT/lessons" "$IR/opt/notatnik/lessons"
 
 echo "collecting laptop kernel modules"
 "$PYTHON" "$ROOT/tools/collect-modules.py" "$MODULES_DIR" "$IR" \
@@ -141,7 +155,7 @@ PY
 chmod 755 "$IR/init"
 
 cat > "$IR/etc/motd" <<'MOTD'
-Lesson OS live
+Notatnik live
 MOTD
 
 echo "packing initramfs"
@@ -155,14 +169,14 @@ cp "$SYSLINUX_DIR/isolinux.bin" "$ISO_ROOT/isolinux/isolinux.bin"
 cp "$SYSLINUX_DIR/ldlinux.c32" "$ISO_ROOT/isolinux/ldlinux.c32"
 
 cat > "$ISO_ROOT/isolinux/isolinux.cfg" <<'CFG'
-DEFAULT lessonos
+DEFAULT notatnik
 PROMPT 0
 TIMEOUT 30
-LABEL lessonos
-  MENU LABEL Lesson OS (text only)
+LABEL notatnik
+  MENU LABEL Notatnik (text only)
   KERNEL /boot/vmlinuz
   INITRD /boot/initrd
-  APPEND console=tty0 quiet loglevel=3
+  APPEND console=tty0 quiet loglevel=3 modprobe.blacklist=pcspkr,snd_pcsp,snd,snd_hda_intel,snd_hda_codec,snd_hda_codec_realtek,snd_hda_codec_generic
 CFG
 
 echo "writing ISO"

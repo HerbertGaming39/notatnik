@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the Lesson OS ISO9660 image with a BIOS El Torito boot entry.
+"""Write the Notatnik ISO9660 image with a BIOS El Torito boot entry.
 
 Usage: mkiso.py ISO_ROOT OUTPUT.iso ISOLINUX_BIN
 """
@@ -74,7 +74,7 @@ def main(argv):
     root, output, isolinux = argv[1:4]
 
     iso = pycdlib.PyCdlib()
-    iso.new(interchange_level=3, joliet=3, rock_ridge="1.09", vol_ident="LESSONOS")
+    iso.new(interchange_level=3, joliet=3, rock_ridge="1.09", vol_ident="NOTATNIK")
     handles = walk(iso, root)
 
     iso.add_eltorito(

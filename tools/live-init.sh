@@ -1,5 +1,5 @@
 #!/bin/sh
-# Lesson OS live system init, running from the initramfs.
+# Notatnik live system init, running from the initramfs.
 # @@MODULES@@ is replaced by tools/build-iso.sh.
 
 export PATH=/bin:/sbin
@@ -15,16 +15,18 @@ mount -t tmpfs tmpfs /dev/shm 2>/dev/null
 mount -t tmpfs tmpfs /tmp 2>/dev/null
 
 # Laptop extras: battery, AC, ThinkPad ACPI, fan, disks, USB and file systems.
+# No audio module is loaded and /etc/modprobe.d/silence.conf blocks the PC
+# speaker, so this machine stays quiet.
 @@MODULES@@
 
-# A USB stick labelled LESSONOS keeps your work between boots.
+# A USB stick labelled NOTATNIK keeps your work between boots.
 DEVICE=""
 attempt=0
 while [ "$attempt" -lt 20 ]; do
     attempt=$((attempt + 1))
     # busybox blkid has no -t/-o, so read its list and pick the label.
-    # The ISO itself is labelled LESSONOS too, so skip the CD.
-    DEVICE=$(blkid 2>/dev/null | grep 'LABEL="LESSONOS"' | grep -v 'TYPE="iso9660"' | cut -d: -f1 | head -n 1)
+    # The ISO itself is labelled NOTATNIK too, so skip the CD.
+    DEVICE=$(blkid 2>/dev/null | grep 'LABEL="NOTATNIK"' | grep -v 'TYPE="iso9660"' | cut -d: -f1 | head -n 1)
     [ -n "$DEVICE" ] && break
     sleep 1
 done
@@ -42,11 +44,11 @@ if [ -n "$DEVICE" ] && grep -q ' /persist ' /proc/mounts; then
     export HOME="$PERSIST"
     mkdir -p "$PERSIST/lessons"
     if ! ls "$PERSIST/lessons"/*.txt >/dev/null 2>&1; then
-        cp -a /opt/lesson-os/lessons/. "$PERSIST/lessons/" 2>/dev/null || true
+        cp -a /opt/notatnik/lessons/. "$PERSIST/lessons/" 2>/dev/null || true
     fi
-    cd "$PERSIST" || cd /opt/lesson-os
+    cd "$PERSIST" || cd /opt/notatnik
 else
-    cd /opt/lesson-os || cd /
+    cd /opt/notatnik || cd /
 fi
 
 if [ -c /dev/tty1 ]; then
@@ -62,20 +64,21 @@ if [ -f /usr/share/kbd/keymaps/pl.map ]; then
     loadkeys -C /dev/tty1 /usr/share/kbd/keymaps/pl.map 2>/dev/null || true
 fi
 
+# The console bell is off as well, so no escape sequence can beep.
 printf '\033[2J\033[H'
-printf 'Lesson OS live\n\n'
+printf 'Notatnik live\n\n'
 if [ -n "$PERSIST" ]; then
-    printf 'Twoje teksty zapisuja sie na sticku LESSONOS.\n\n'
+    printf 'Twoje teksty zapisuja sie na sticku NOTATNIK.\n\n'
 else
-    printf 'Brak sticka LESSONOS, wiec teksty zyja tylko do wylaczenia.\n'
-    printf 'Oznacz stick nazwa LESSONOS (FAT32 lub ext4), aby nic nie ginelo.\n\n'
+    printf 'Brak sticka NOTATNIK, wiec teksty zyja tylko do wylaczenia.\n'
+    printf 'Oznacz stick nazwa NOTATNIK (FAT32 lub ext4), aby nic nie ginelo.\n\n'
 fi
 printf 'Polskie litery: prawy Alt + litera.\n'
 printf 'F1 pokazuje pomoc, Ctrl+Q zapisuje i zamyka.\n\n'
 
-/opt/lesson-os/lesson-os
+/opt/notatnik/notatnik
 
-printf '\n\nLesson OS has closed.\n'
+printf '\n\nNotatnik has closed.\n'
 if [ -n "$PERSIST" ]; then
     sync
     umount /persist 2>/dev/null

@@ -78,8 +78,8 @@ static int extract_tag(const char *json, char *out, size_t size)
 
 UpdateResult update_check(char *message, size_t size)
 {
-    const char *repository = getenv("LESSON_OS_REPO");
-    if (!repository || !*repository) repository = LESSON_OS_REPO;
+    const char *repository = getenv("NOTATNIK_REPO");
+    if (!repository || !*repository) repository = NOTATNIK_REPO;
 
     char url[256];
     snprintf(url, sizeof(url), "https://api.github.com/repos/%s/releases/latest", repository);
@@ -109,13 +109,13 @@ UpdateResult update_check(char *message, size_t size)
         return UPDATE_FAILED;
     }
 
-    int comparison = version_compare(LESSON_OS_VERSION, tag);
+    int comparison = version_compare(NOTATNIK_VERSION, tag);
     if (comparison > 0) {
-        snprintf(message, size, "Lesson OS %s is available. You have %s. Get it at github.com/%s/releases",
-                 tag, LESSON_OS_VERSION, repository);
+        snprintf(message, size, "Notatnik %s is available. You have %s. Get it at github.com/%s/releases",
+                 tag, NOTATNIK_VERSION, repository);
         return UPDATE_AVAILABLE;
     }
 
-    snprintf(message, size, "Lesson OS %s is the newest version.", LESSON_OS_VERSION);
+    snprintf(message, size, "Notatnik %s is the newest version.", NOTATNIK_VERSION);
     return UPDATE_CURRENT;
 }

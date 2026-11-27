@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tiny newc cpio reader/writer used to build the Lesson OS live ISO.
+"""Tiny newc cpio reader/writer used to build the Notatnik live ISO.
 
 Usage:
   cpio_newc.py extract ARCHIVE DIRECTORY

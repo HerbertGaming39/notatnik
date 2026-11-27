@@ -1,4 +1,4 @@
-Witaj w Lesson OS
+Witaj w Notatniku
 
 To prosty program do pisania. Włączasz laptopa, piszesz,
 a gdy skończysz — naciskasz Ctrl+S.

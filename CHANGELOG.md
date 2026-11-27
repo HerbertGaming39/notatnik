@@ -1,8 +1,19 @@
 # Changelog
 
+## 2.1.0
+
+- The program and the whole project are now called **Notatnik**; the old
+  "Lesson OS" name is gone everywhere (window, ISO label, binary, folders and
+  GitHub repository).
+- The live image is silent: it carries no audio modules, loads no sound card
+  driver, and the PC speaker and console bell are disabled at boot. Nothing in
+  the program ever plays a sound.
+- Texts, the `lessons/` folder and the auto-naming from the first words are
+  unchanged. A stick labelled `NOTATNIK` saves your work between boots.
+
 ## 2.0.0
 
-- Lesson OS is now a writing program, not a reading tutorial: it opens on a
+- Notatnik is now a writing program, not a reading tutorial: it opens on a
   blank page and you type straight away. The six lesson folders are gone.
 - Texts save themselves into `lessons/`. The first save takes the file name
   from the first five words ("Mój list do mamy" -> `moj-list-do-mamy.txt`),
@@ -24,14 +35,14 @@
 - Full laptop support: every battery pack is merged, so dual battery ThinkPads
   report one percentage and one time; AC state, charge time, thermal zones,
   ThinkPad fan speed and charge thresholds are read from the kernel.
-- `lesson-os --status` and the `B` key show the machine, battery, AC,
+- `notatnik --status` and the `B` key show the machine, battery, AC,
   brightness, temperature and fan at a glance.
 - `bright +` / `bright -` commands and a status bar that slows its refresh on
   battery to save power.
-- Update check against GitHub releases: `lesson-os --update`, the `U` key and
+- Update check against GitHub releases: `notatnik --update`, the `U` key and
   the `update` command.
 - Bootable live ISO (legacy/CSM boot) with ThinkPad ACPI and USB storage
-  built in, and optional saving to a USB stick labelled `LESSONOS`.
+  built in, and optional saving to a USB stick labelled `NOTATNIK`.
 - The app renders correctly on the bare Linux console: 16 colour palette
   mapping and ASCII fallbacks for typographic punctuation.
 - Help screen scrolls instead of running off small screens.
