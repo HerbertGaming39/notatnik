@@ -1,0 +1,12 @@
+Witaj w Lesson OS
+
+To prosty program do pisania. Włączasz laptopa, piszesz,
+a gdy skończysz — naciskasz Ctrl+S.
+
+Tekst zapisuje się sam w folderze lessons/. Nazwę pliku
+bierze z pierwszych słów, więc nie trzeba nic wymyślać.
+
+Esc pokazuje listę Twoich tekstów.
+F1 wyjaśnia wszystkie klawisze.
+
+Polskie litery: prawy Alt (AltGr) + litera.

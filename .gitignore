@@ -1,0 +1,10 @@
+# build output
+lesson-os
+build/
+obj/
+*.o
+exports/
+
+# editor and OS noise
+*~
+.DS_Store
