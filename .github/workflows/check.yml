@@ -1,0 +1,63 @@
+name: Check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    name: Skrypty instalatora
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Skladnia bash
+        run: |
+          set -e
+          bash -n install.sh
+          bash -n provision/install.sh
+          bash -n provision/lib/common.sh
+          for step in provision/steps/*.sh; do
+            echo "  $step"
+            bash -n "$step"
+          done
+
+      - name: ShellCheck
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq shellcheck
+          shellcheck -S error install.sh provision/install.sh \
+            provision/lib/common.sh provision/steps/*.sh
+
+      - name: Plan instalacji (dry-run)
+        run: sudo bash install.sh --dry-run --keep-office || true
+
+  app:
+    name: Aplikacja Notatnik
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test logiki zapisu
+        run: python3 app/notatnik.py --selftest
+
+      - name: Test okna bez ekranu
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-pyqt6
+          QT_QPA_PLATFORM=offscreen python3 app/notatnik.py --qt-selftest
+
+      - name: Wersja i nazwy przedmiotow
+        run: |
+          python3 - <<'PY'
+          import sys
+          sys.path.insert(0, "app")
+          import notatnik
+          assert notatnik.APP_VERSION == open("VERSION").read().strip()
+          assert notatnik.valid_subject("Historia") == "Historia"
+          print("wersja i nazwy przedmiotow: ok")
+          PY

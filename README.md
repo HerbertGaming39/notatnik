@@ -1,181 +1,181 @@
 # Notatnik
 
-A laptop with one program on it: a calm, full-screen text window for writing.
-No menus, no account, no browser, no notifications. Write in Polish, press
-Ctrl+S, and the text saves itself under a name made from your first words.
+Laptop szkolny dla ucznia z dysleksją: **Ubuntu z KDE**, bez dźwięku, bez snapów,
+bez gier, z cichym wentylatorem i jednym programem do pisania notatek, który
+zapisuje je sam w folderach przedmiotów.
 
-Notatnik is a single C program with no dependencies beyond libc. It runs in any
-terminal, in Code::Blocks, on a ThinkPad, or straight off the bootable ISO in the
-releases page.
+To nie jest własny system złożony od zera. To zestaw, który zamienia **oficjalne
+Kubuntu 26.04 LTS** w taki laptop jedną komendą. Poprzednia wersja projektu była
+własnym obrazem ISO i nie uruchamiała się na sprzęcie ucznia — oficjalny obraz
+Kubuntu uruchamia się wszędzie (UEFI i BIOS), a instalator tylko go dostraja.
 
 ```
-+------------------------------------------------------------------+
-| NOTATNIK  18:43                                87% . 3h 12m left |
-| Mój pierwszy list                      0001-moj-pierwszy.txt .   |
-|                                                                  |
-| Kiedy wracam do domu, siadam przy oknie i patrzę na podwórko.    |
-| Jeszcze chwilę zostaję w ciszy. Potem robię herbatę.             |
-|                                                                  |
-|                                                                  |
-| Ctrl+S zapisz . Esc lista . Ctrl+N nowy . F1 pomoc     34 słowa  |
-+------------------------------------------------------------------+
+sudo bash install.sh
 ```
 
-## Writing
+## Co to daje
 
-Start it and type. That is the whole program.
-
-- **Ctrl+S** saves. The first time, the file name comes from the first five
-  words of the text: `Mój list do mamy` becomes `moj-list-do-mamy.txt`
-  (Polish letters are folded to plain ASCII; a number is added if the name is
-  taken).
-- **Esc** saves and shows the list of your texts.
-- **Ctrl+N** starts a new text, **Ctrl+O** opens the list, **Ctrl+Q** saves and quits.
-- **Ctrl+K** opens the command bar: `nowy`, `otworz 2`, `zapisz`,
-  `nazwij inna-nazwa`, `motyw noc`, `bateria`, `aktualizacja`, `pomoc`, `wyjdz`.
-- **F1** shows the help screen.
-
-Everything is kept in plain `.txt` files inside `lessons/`, next to the program,
-so any other computer can open them too. A new text is never created empty:
-with nothing typed there is nothing to save.
-
-### Polish
-
-Typing works the way your terminal or laptop does it:
-
-- in a normal terminal or desktop, just use the Polish keyboard layout;
-- on the live ISO, the console loads the Polish layout and a Latin-2 font at
-  boot, so **AltGr + a/c/e/l/n/o/s/x/z** gives **ą ć ę ł ń ó ś ź ż**
-  (AltGr + Shift for capitals);
-- the editor moves, deletes and wraps by whole letters, so a Polish letter is
-  never cut in half.
-
-## Build
-
-Needs a C compiler and `make`:
-
-```sh
-make            # builds ./notatnik
-make run        # builds and starts it
-```
-
-Run it from the folder that contains `lessons/`, because texts are found
-relative to the working directory.
-
-Code::Blocks users can open `notatnik.cbp` (Debug and Release targets, GCC,
-working directory `.`).
-
-## Keys
-
-| Key | What it does |
+| Wymaganie | Jak jest zrobione |
 | --- | --- |
-| Ctrl+S | save |
-| Esc | save and show the list of texts |
-| Ctrl+N | new text |
-| Ctrl+O | list of texts |
-| Ctrl+K | command bar |
-| Ctrl+Q | save and quit |
-| F1 | help |
-| arrows, Home, End, PgUp, PgDn | move the cursor |
-| Delete, Backspace | delete a letter |
-| mouse wheel | scroll the page or the list |
-| click | open a text from the list |
+| Ubuntu z KDE | Kubuntu 26.04 LTS, Plasma 6.6, wsparcie do kwietnia 2029 |
+| Bez dźwięku | karta dźwiękowa się nie ładuje, brak PipeWire/PulseAudio, cisza w konsoli |
+| Bez snapów | `snapd` usunięty, `/snap` wyczyszczony, powrót zablokowany w apt |
+| Zero bloatu | zostają KDE, Kate i Notatnik; gry, Kontact, torrent, odtwarzacze i LibreOffice precz |
+| Bez gier | Steam, Lutris, Wine i paczki gier zablokowane w apt, Discover i dla ręcznych `.deb` |
+| Jeden edytor | **Kate** (KWrite to ten sam silnik, więc nie ma czego dublować) |
+| Notatki same się zapisują | aplikacja Notatnik: `~/Notatki/<Przedmiot>/RRRR-MM-DD.txt` |
+| Dla dysleksji | duża czcionka, luźne linie, ciepłe tło, Atkinson Hyperlegible gdy jest |
+| Cichy wentylator | TLP `powersave`, bez turbo, thermald, bez indeksowania plików |
+| WiFi | NetworkManager z Kubuntu, oszczędzanie energii bez rozłączania |
 
-In the list: `↑ ↓` choose, `Enter` opens, `N` starts a new text, `Esc` goes back
-to writing, `Q` quits.
+## Instalacja
 
-## Laptop and ThinkPad support
+Potrzebujesz laptopa x86_64 (8 GB RAM wystarczy) i pendrive'a 8 GB.
 
-`notatnik --status` prints what the machine reports, and the top bar always
-shows the battery. This is read straight from the kernel, so it works on a bare
-console with no desktop environment:
+1. **Zainstaluj Kubuntu 26.04 LTS** z oficjalnego obrazu:
+   <https://cdimage.ubuntu.com/kubuntu/releases/26.04.1/release/kubuntu-26.04.1-desktop-amd64.iso>
+   (SHA-256: `831e4d4bb85098339ba43d3502cd6619b27e76daf37246a084cd68a6413090b8`).
+   Instalator sam poprosi o język polski, klawiaturę i WiFi — niczego nie
+   trzeba podmieniać w obrazie.
+2. Po pierwszym zalogowaniu otwórz terminal (Konsole) i wpisz:
 
-- every battery pack is read and merged, so dual battery ThinkPads (T440, T460,
-  X240-X270, T480 and friends) show one honest percentage and one honest time
-- charge state and AC adapter state, with time left or time to full
-- ThinkPad ACPI extras: fan speed and level from `/proc/acpi/ibm/fan`,
-  temperatures from the thermal zones or `/proc/acpi/ibm/thermal`
-- charge thresholds (`start 40% stop 80%`) when the firmware exposes them
-- screen backlight level, and `bright +` / `bright -` in the command bar when
-  `/sys/class/backlight` is writable
-- the machine model, so the status line says `LENOVO ThinkPad X230`
+   ```sh
+   sudo apt update
+   git clone https://github.com/HerbertGaming39/notatnik
+   cd notatnik
+   sudo bash install.sh --dry-run   # najpierw zobacz plan
+   sudo bash install.sh
+   ```
 
-On battery the screen refresh slows down to once a second to save power.
+   Bez `git`: pobierz repozytorium jako ZIP z GitHuba, rozpakuj i uruchom
+   `sudo bash install.sh` w tym folderze.
+3. Wyloguj się i zaloguj ponownie (albo zrestartuj). Notatnik wstanie sam.
 
-Two environment variables help when testing or when the hardware is odd:
+Instalacja trwa kilka minut i wymaga internetu (apt dociąga Kate, TLP i Qt).
+`--dry-run` nic nie zmienia, tylko pokazuje, co by zrobił.
 
-```sh
-NOTATNIK_BATTERY=82          # pretend the battery is at 82%
-NOTATNIK_BATTERY=82,charging # pretend it is charging
-NOTATNIK_SYSROOT=/tmp/fake   # read /sys and /proc from another root
-```
-
-## Updates
+### Opcje
 
 ```sh
-notatnik --update
+sudo bash install.sh                 # pełna instalacja
+sudo bash install.sh --apps-only     # tylko aplikacja Notatnik
+sudo bash install.sh --keep-office   # zostaw LibreOffice
+sudo bash install.sh --no-quiet-fan  # nie ruszaj zasilania i wentylatora
+sudo bash install.sh --in-chroot     # do przygotowania obrazu (bez konta i usług)
 ```
 
-asks GitHub for the newest release of `NOTATNIK_REPO` (set in `src/version.h`,
-override with `NOTATNIK_REPO=owner/name`) and compares it with the version
-this binary was built from. It only reads the public releases API: no account,
-no upload, no telemetry.
+## Notatki
 
-## Live ISO
+Program otwiera się maksymalnie, z listą przedmiotów po lewej i miejscem do
+pisania po prawej. Nie ma menu, konta ani chmury.
 
-`make iso` builds `build/notatnik-<version>-amd64.iso`, a bootable image with
-Notatnik as the only thing on it. Boot it from a USB stick or a virtual
-machine: it starts in text mode, runs the writing program, and powers off when
-you quit.
+- **Przedmiot = folder.** `Matematyka`, `Historia`, `Polski` — dodajesz
+  przyciskiem `+ Przedmiot`.
+- **Dzień = plik.** Każdy dzień to `~/Notatki/Matematyka/2026-11-28.txt`.
+  Strzałkami `◀ ▶` przy dacie cofasz się do wcześniejszych dni.
+- **Zapisuje się sam** po 4 sekundach przerwy w pisaniu, przy zmianie
+  przedmiotu, przy zmianie dnia i przy zamykaniu. Zapis jest atomowy, więc
+  prąd może zniknąć w dowolnym momencie i plik zostanie cały.
+- **Kopie.** Poprzednia wersja trafia do `~/Notatki/.kopie/<Przedmiot>/`
+  (ostatnie 20 na plik). Nic nie ginie po skasowaniu tekstu.
+- **Nowa notatka** (`Ctrl+N`) wstawia godzinę, żeby notatki z jednego dnia się
+  nie zlewały.
+- **`A-` / `A+`** zmieniają wielkość tekstu i to ustawienie zostaje na stałe.
+- Polecenia: `Ctrl+S` zapisz teraz, `Ctrl+N` nowa notatka, `Ctrl+Q` wyjście.
 
-- boots with legacy BIOS/CSM boot, which every ThinkPad offers under
-  BIOS setup, Startup, `UEFI/Legacy Boot: Both` (or Legacy First). UEFI-only
-  boot is not supported by this image
-- Polish keyboard layout and a Latin-2 console font are loaded before the
-  program starts, so AltGr + letter writes ą ć ę ł ń ó ś ź ż
-- battery, AC, ThinkPad ACPI, USB storage, FAT and ext4 are loaded at boot
-- the image is silent: no audio module, no sound card driver, and the PC
-  speaker and console bell are blocked, so the machine never beeps or plays
-  anything
-- label a USB stick `NOTATNIK` and your texts are saved on it between boots;
-  without one the session lives in memory and disappears at power off
+Pliki to zwykły tekst UTF-8 — otworzysz je w Kate, na telefonie i na każdym
+innym komputerze. Kopia zapasowa to skopiowanie folderu `~/Notatki`.
 
-The ISO build downloads a pinned Debian kernel, Alpine busybox, syslinux and the
-console tools once into `build/cache`, then needs `python3` with `pycdlib`:
+### Dysleksja
+
+Domyślnie: 15 pt, interlinia 160%, lekko rozstrzelone litery, tło w kolorze
+papieru (`#FCF8EC`), bez numerów linii. Program sam wybiera pierwszą dostępną
+czcionkę z listy: Atkinson Hyperlegible, OpenDyslexic, Lexend, Verdana,
+DejaVu Sans. Doinstalowanie czcionki:
 
 ```sh
-pip install pycdlib
-make iso
+sudo apt install fonts-atkinson-hyperlegible
 ```
 
-`tools/verify-iso.py` checks the result without booting: ISO9660 layout, the
-El Torito boot entry, the isolinux boot info table checksum, and the kernel and
-initramfs contents.
+Dodatkowo instalator stawia `kmag` (lupa ekranowa) i wyłącza powiadomienia
+o dźwięku (bo dźwięku nie ma).
 
-## Texts folder
+## Cichy wentylator
+
+Hałas w tanich laptopach to prawie zawsze turbo i wysoka temperatura, nie sam
+wentylator. Dlatego:
+
+- TLP w trybie `powersave` (na baterii i na kablu), `CPU_BOOST=0`,
+  profil platformy `low-power`,
+- `intel_pstate/no_turbo=1` na Intelu (usługa `notatnik-cichy-wentylator`),
+- `thermald` na Intelu,
+- wyłączone indeksowanie plików Baloo (dysk i procesor nie pracują w tle).
+
+Kompromis jest świadomy: laptop jest trochę wolniejszy, ale cichy i chłodny.
+Jeśli wentylator nadal wyje, to sprawa sprzętu — kurz w radiatorze, wyschnięta
+pasta, profil „Performance" w BIOS-ie albo tryb „Quiet" wyłączony. Żaden system
+tego nie naprawi.
+
+## Gry
+
+Zablokowane na dwa sposoby:
+
+1. `/etc/apt/preferences.d/50-notatnik-bez-gier` — apt i Discover (PackageKit)
+   w ogóle nie widzą `steam`, `lutris`, `wine*`, `flatpak` i paczek gier.
+2. `/etc/apt/apt.conf.d/99-notatnik-guard` — zapora `notatnik-guard` sprawdza
+   każdą paczkę przed instalacją, więc ręcznie ściągnięty `.deb` też nie wejdzie.
+
+Komunikat jest po polsku: „Gry są wyłączone na tym laptopie". Odblokowanie
+(opiekun sprzętu):
+
+```sh
+sudo rm /etc/apt/preferences.d/50-notatnik-bez-gier \
+        /etc/apt/apt.conf.d/99-notatnik-guard
+sudo apt update
+```
+
+## Czego ten zestaw nie robi
+
+- **Nie ma własnego ISO.** GitHub pozwala na plik do 2 GB w wydaniu, a obraz
+  Kubuntu ma 4,7 GB, więc zamiast podmieniać obraz dajemy instalator, który
+  działa na oficjalnym. Dzięki temu działa UEFI, Secure Boot i WiFi od razu.
+- Nie szyfruje dysku, nie filtruje internetu i nie blokuje YouTube — to nie
+  jest program do kontroli rodzicielskiej.
+- Nie instaluje pakietu Office. Notatki to czysty tekst; `.docx` otworzysz po
+  `sudo apt install libreoffice-writer`.
+- Nie dotyka firmware'u ani BIOS-u, więc nie naprawi zepsutego sprzętu.
+
+## Co jest w środku
 
 ```
-lessons/
-  witaj.txt          <- the welcome text that ships with the program
-  moj-list-do-mamy.txt
-  notatka-o-psie.txt
+install.sh              wygodny start: sudo bash install.sh
+provision/install.sh    instalator: opcje i kolejność kroków
+provision/lib/          wspólne funkcje (apt, usługi, pliki)
+provision/steps/        10 snap, 20 dźwięk, 30 pulpit, 40 gry,
+                        50 wentylator, 60 aplikacja, 90 sprawdzenie
+app/notatnik.py         aplikacja: zapis, foldery, okno Qt
+app/*.desktop           wpis w menu i autostart
+VERSION                 wersja zestawu
 ```
 
-Every `.txt` file is one text. Add files there with any editor and they appear
-in the list; nothing else is needed. `Esc` reloads the list.
+Każdy krok można uruchomić osobno:
 
-## Files
-
-```
-src/main.c      writing screen, list of texts, editor, auto naming, commands
-src/term.c      raw terminal, cell renderer, key and mouse parsing
-src/util.c      UTF-8, wrapping, files, paths
-src/laptop.c    battery, AC, thermal, fan, backlight, ThinkPad extras
-src/update.c    GitHub release check
-tools/          live ISO builder and its helpers
-lessons/        where the writer's texts live
+```sh
+sudo bash provision/steps/40-games.sh
 ```
 
-## License
+Wszystko jest idempotentne — powtórne uruchomienie nic nie psuje.
 
-MIT, see `LICENSE`.
+## Testy
+
+```sh
+python3 app/notatnik.py --selftest        # logika zapisu, bez Qt
+python3 app/notatnik.py --qt-selftest     # okno bez ekranu (wymaga PyQt6)
+bash -n provision/steps/*.sh             # składnia skryptów
+```
+
+To samo robi GitHub Actions (`.github/workflows/check.yml`) po każdym commicie.
+
+## Licencja
+
+MIT, patrz `LICENSE`.

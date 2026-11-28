@@ -1,5 +1,39 @@
 # Changelog
 
+## 3.0.0
+
+Notatnik przestaje byc wlasnym systemem z terminalowym edytorem i staje sie
+zestawem na prawdziwym Ubuntu z KDE. Powod: poprzednie ISO nie uruchamialo sie
+na sprzecie ucznia, a skladany od zera obraz nie ma szans byc tak pewny jak
+oficjalny obraz Kubuntu.
+
+- Baza: **Kubuntu 26.04 LTS** (Ubuntu + KDE Plasma 6.6, wsparcie do kwietnia
+  2029). Instalujesz normalny, oficjalny obraz (UEFI i BIOS), potem jedna
+  komenda: `sudo bash install.sh`.
+- Bez snapow: `snapd` usuniety, `/snap` wyczyszczony, powrot zablokowany
+  przypinka apt (`Pin-Priority: -1`). Zostaje tylko apt.
+- Cisza: karta dzwiekowa w ogole sie nie laduje (`blacklist snd*`, `install
+  snd_hda_intel /bin/true`), usuniete PipeWire, WirePlumber, PulseAudio, ALSA
+  utils, mikser KDE; wylaczony dzwonek konsoli. Nic nie ma jak zagrac dzwieku.
+- KDE Plasma i **Kate** jako jedyny edytor (KWrite to ten sam silnik, wiec nie
+  dublujemy programow). Usuniete gry, Kontact/Akonadi, torrent, odtwarzacze,
+  edukacyjne zapchajdziury i LibreOffice (`--keep-office` zostawia).
+- Gry zablokowane na dwoch poziomach: przypinka apt (apt i Discover nie widza
+  Steama, Lutris, Wine ani paczek gier) oraz zapora `notatnik-guard` dla recznie
+  sciagnietych `.deb`. Wyjscie awaryjne opisane w `/etc/notatnik/README`.
+- Cichy laptop: TLP w trybie `powersave`, bez turbo (`no_turbo=1`, `CPU_BOOST=0`,
+  profil `low-power`), thermald na Intelu, wylaczone indeksowanie plikow Baloo
+  i oszczedzanie energii WiFi. Mniej ciepla to cichszy wentylator.
+- Nowa aplikacja **Notatnik** (Python + Qt): przedmiot = folder, dzien = plik,
+  autozapis po 4 sekundach bezczynnosci, zapis atomowy, kopie w
+  `~/Notatki/.kopie` (ostatnie 20), duza czcionka, cieply papier, czcionka
+  przyjazna dysleksji (Atkinson Hyperlegible, gdy jest w systemie),
+  `A-`/`A+`, przelaczanie dni, `Ctrl+S`, `Ctrl+N`, `Ctrl+Q`.
+- `provision/install.sh` dziala tez w `--in-chroot`, wiec ten sam kod moze
+  przygotowac obraz i pozniejsza instalacje.
+- Usuniety stary edytor terminalowy w C, jego ISO i projekt Code::Blocks.
+  Wersja 2.1.0 zostaje w tagu `v2.1.0` i w starym wydaniu.
+
 ## 2.1.0
 
 - The program and the whole project are now called **Notatnik**; the old
