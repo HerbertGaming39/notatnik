@@ -13,6 +13,40 @@ TARGET_USER=${TARGET_USER:-}
 TARGET_UID=${TARGET_UID:-0}
 TARGET_GID=${TARGET_GID:-0}
 
+# Zestaw dziala na dwoch dystrybucjach: Kubuntu i Debian. Oba maja apt, KDE
+# i te same nazwy paczek - rozni sie tylko meta-pakiet pulpitu.
+# OS_RELEASE mozna podmienic, zeby sprawdzic wykrywanie bez drugiego systemu.
+OS_RELEASE=${OS_RELEASE:-/etc/os-release}
+
+detect_distro() {
+  local id="" like=""
+  if [ -r "$OS_RELEASE" ]; then
+    id=$(sed -n 's/^ID=//p' "$OS_RELEASE" | tr -d '"' | head -n 1)
+    like=$(sed -n 's/^ID_LIKE=//p' "$OS_RELEASE" | tr -d '"' | head -n 1)
+  fi
+  case "$id" in
+    ubuntu) printf 'ubuntu'; return 0 ;;
+    debian) printf 'debian'; return 0 ;;
+  esac
+  case "$like" in
+    *ubuntu*) printf 'ubuntu' ;;
+    *debian*) printf 'debian' ;;
+    *) printf 'other' ;;
+  esac
+}
+
+DISTRO=${DISTRO:-$(detect_distro)}
+NOTATNIK_VERSION=${NOTATNIK_VERSION:-$(cat "${REPO_ROOT:-.}/VERSION" 2>/dev/null || echo "0.0.0")}
+
+# Kubuntu instaluje sie z kubuntu-desktop, Debian z kde-plasma-desktop
+# (minimalny pulpit: Plasma, Dolphin, Kate, Ustawienia systemu).
+desktop_meta() {
+  case "$DISTRO" in
+    debian) printf 'kde-plasma-desktop' ;;
+    *) printf 'kubuntu-desktop' ;;
+  esac
+}
+
 if [ -t 1 ]; then
   C_RESET=$'\033[0m'
   C_BOLD=$'\033[1m'
@@ -31,7 +65,7 @@ die()  { printf '%s!!%s %s\n' "$C_RED" "$C_RESET" "$*" >&2; exit 1; }
 have() { command -v "$1" >/dev/null 2>&1; }
 
 need_root() {
-  [ "$(id -u)" = 0 ] || die "Uruchom jako root: sudo bash $0"
+  [ "$(id -u)" = 0 ] || die "Uruchom jako root: sudo $0"
 }
 
 # Wykonuje polecenie albo tylko je pokazuje (--dry-run).

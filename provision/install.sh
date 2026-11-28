@@ -1,5 +1,5 @@
 #!/bin/bash
-# Instalator zestawu Notatnik: Ubuntu/Kubuntu z KDE na laptopa szkolnego.
+# Instalator zestawu Notatnik: Debian albo Kubuntu z KDE na laptopa szkolnego.
 #
 # Uzycie:
 #   sudo ./install.sh                  # pelna instalacja na zainstalowanym systemie
@@ -20,7 +20,7 @@ NOTATNIK_VERSION=$(cat "$REPO_ROOT/VERSION" 2>/dev/null || echo "0.0.0")
 
 usage() {
   cat <<EOF
-Notatnik $VERSION - Ubuntu/Kubuntu z KDE na laptopa szkolnego
+Notatnik $NOTATNIK_VERSION - Debian albo Kubuntu z KDE na laptopa szkolnego
 
   sudo $0 [opcje]
 
@@ -34,6 +34,8 @@ Opcje:
   --version        wersja
 
 Co robi instalator:
+  * rozpoznaje dystrybucje (Debian 13 albo Kubuntu 26.04) i wybiera wlasciwy
+    meta-pakiet pulpitu KDE,
   * usuwa snap i blokuje jego powrot (zostaje tylko apt),
   * wylacza karte dzwiekowa, PipeWire, PulseAudio i dzwonek konsoli,
   * zostawia KDE Plasma, Kate i applications do notatek, reszte zbednych
@@ -68,7 +70,7 @@ fi
 . /etc/os-release
 case "${ID:-}${ID_LIKE:-}" in
   *ubuntu*|*debian*) : ;;
-  *) warn "to nie Ubuntu (ID=${ID:-?}); instaluje dalej, ale na wlasna odpowiedzialnosc" ;;
+  *) warn "to nie Debian ani Ubuntu (ID=${ID:-?}); instaluje dalej, ale na wlasna odpowiedzialnosc" ;;
 esac
 
 # Konto, ktorego dotycza ustawienia (przy "sudo ./install.sh" to wlasciciel sudo).
@@ -79,12 +81,13 @@ if [ "$IN_CHROOT" = 0 ] && [ -n "${SUDO_USER:-}" ] && [ "$SUDO_USER" != root ]; 
   TARGET_GID=$(id -g "$SUDO_USER")
 fi
 
-log "Notatnik $NOTATNIK_VERSION - instalacja na ${PRETTY_NAME:-Ubuntu}"
+log "Notatnik $NOTATNIK_VERSION - instalacja na ${PRETTY_NAME:-system}"
+ok "dystrybucja: $DISTRO (pulpit: $(desktop_meta))"
 [ "$DRY_RUN" = 1 ] && warn "tryb --dry-run: nic nie zostanie zmienione"
 [ -n "$TARGET_USER" ] && ok "konto uzytkownika: $TARGET_USER ($TARGET_HOME)"
 
 # Flagi i konto musza trafic do krokow, ktore sa osobnymi procesami.
-export DRY_RUN IN_CHROOT QUIET_FAN KEEP_OFFICE APPS_ONLY \
+export DRY_RUN IN_CHROOT QUIET_FAN KEEP_OFFICE APPS_ONLY DISTRO \
        TARGET_HOME TARGET_USER TARGET_UID TARGET_GID
 
 if [ "$APPS_ONLY" = 0 ]; then

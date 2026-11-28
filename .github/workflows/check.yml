@@ -36,6 +36,23 @@ jobs:
       - name: Plan instalacji (dry-run)
         run: sudo bash install.sh --dry-run --keep-office
 
+      - name: Wykrywanie dystrybucji
+        run: |
+          set -e
+          tmp=$(mktemp)
+          printf 'ID=debian\n' > "$tmp"
+          got=$(OS_RELEASE="$tmp" bash -c '. provision/lib/common.sh; echo "$DISTRO $(desktop_meta)"')
+          test "$got" = "debian kde-plasma-desktop"
+          printf 'ID=ubuntu\nID_LIKE=debian\n' > "$tmp"
+          got=$(OS_RELEASE="$tmp" bash -c '. provision/lib/common.sh; echo "$DISTRO $(desktop_meta)"')
+          test "$got" = "ubuntu kubuntu-desktop"
+          echo "wykrywanie dystrybucji: ok"
+
+      - name: Plan instalacji na Debianie (dry-run)
+        run: |
+          printf 'ID=debian\n' | sudo tee /tmp/debian-release >/dev/null
+          sudo env OS_RELEASE=/tmp/debian-release bash install.sh --dry-run --keep-office
+
   app:
     name: Aplikacja Notatnik
     runs-on: ubuntu-24.04
@@ -51,7 +68,7 @@ jobs:
           sudo apt-get install -y -qq python3-pyqt6
           QT_QPA_PLATFORM=offscreen python3 app/notatnik.py --qt-selftest
 
-      - name: Wersja i nazwy przedmiotow
+      - name: Test ustawien domyslnych
         run: |
           python3 - <<'PY'
           import sys

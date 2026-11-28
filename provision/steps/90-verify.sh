@@ -24,6 +24,7 @@ snap_pinned()     { grep -q 'Pin-Priority: -1' /etc/apt/preferences.d/00-notatni
 no_sound_module() { [ -z "$(lsmod 2>/dev/null | awk '$1 ~ /^snd/ {print $1}')" ]; }
 sound_blocked()   { grep -q 'install snd_hda_intel /bin/true' /etc/modprobe.d/99-notatnik-cisza.conf 2>/dev/null; }
 kde_present()     { pkg_installed plasma-desktop || pkg_installed plasma-workspace; }
+terminal_present() { pkg_installed konsole; }
 kate_present()    { pkg_installed kate; }
 single_editor()   { pkg_installed kate && ! pkg_installed kwrite; }
 no_pim()          { ! pkg_installed kmail && ! pkg_installed kontact && ! pkg_installed akonadi-server; }
@@ -54,6 +55,7 @@ check "snap zablokowany w apt" snap_pinned
 check "zaden modul dzwieku nie jest zaladowany" no_sound_module
 check "karta dzwiekowa zablokowana na stale" sound_blocked
 check "KDE Plasma jest" kde_present
+check "terminal Konsole jest" terminal_present
 check "Kate jest jedynym edytorem" single_editor
 check "nie ma poczty, kontaktow ani Akonadi" no_pim
 check "nie ma odtwarzaczy mediow" no_media

@@ -7,12 +7,18 @@ set -euo pipefail
 
 log "Pulpit: KDE Plasma, Kate i nic wiecej"
 
+# Meta-pakiet pulpitu rozni sie miedzy dystrybucjami: Kubuntu ma
+# kubuntu-desktop, Debian kde-plasma-desktop. Reszta nazw jest wspolna.
 if ! pkg_installed plasma-desktop && ! pkg_installed plasma-workspace; then
-  log "KDE jeszcze nie ma - instaluje kubuntu-desktop (to potrwa kilka minut)"
-  apt_install kubuntu-desktop
+  log "KDE jeszcze nie ma - instaluje $(desktop_meta) (to potrwa kilka minut)"
+  apt_install "$(desktop_meta)"
 else
   ok "KDE Plasma juz jest"
 fi
+
+# Dolphin (pliki) i Konsole (terminal) instalujemy jawnie: na Debianie
+# minimalny pulpit nie zawsze je ciagnie, a bez nich uczen nie otworzy notatek.
+apt_install dolphin konsole
 
 # Jeden edytor tekstu: Kate (wielu notatek naraz, sesje po crashu).
 # KWrite to ten sam silnik, wiec drugi edytor to tylko balast - leci precz.
@@ -116,12 +122,16 @@ Show Line Numbers=false
 Show Line Numbers=false
 EOF
 
-# Nazwa systemu widoczna dla ucznia (ID zostaje "ubuntu", wiec apt dziala dalej).
+# Nazwa systemu widoczna dla ucznia (ID zostaje bez zmian, wiec apt dziala dalej).
+case "$DISTRO" in
+  debian) system_name="Debian 13" ;;
+  *) system_name="Kubuntu 26.04 LTS" ;;
+esac
 if [ -f /etc/os-release ] && [ "$DRY_RUN" = 0 ]; then
   if [ ! -f /etc/os-release.dystrybucja ]; then
     cp /etc/os-release /etc/os-release.dystrybucja
   fi
-  sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="Notatnik 3.0.0 (Kubuntu 26.04 LTS)"/' /etc/os-release
+  sed -i "s/^PRETTY_NAME=.*/PRETTY_NAME=\"Notatnik $NOTATNIK_VERSION ($system_name)\"/" /etc/os-release
 fi
 
 write_conf /etc/issue <<'EOF'
