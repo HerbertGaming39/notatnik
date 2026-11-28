@@ -20,7 +20,7 @@ sudo bash install.sh
 | Ubuntu z KDE | Kubuntu 26.04 LTS, Plasma 6.6, wsparcie do kwietnia 2029 |
 | Bez dźwięku | karta dźwiękowa się nie ładuje, brak PipeWire/PulseAudio, cisza w konsoli |
 | Bez snapów | `snapd` usunięty, `/snap` wyczyszczony, powrót zablokowany w apt |
-| Zero bloatu | zostają pulpit, Dolphin, Kate i Notatnik; gry, poczta, kontakty, media i LibreOffice precz |
+| Zero bloatu | zostają tylko pulpit, Dolphin, Kate i Notatnik; gry, poczta, kontakty, media, podglądacze i LibreOffice precz |
 | Bez gier | Steam, Lutris, Wine i paczki gier zablokowane w apt, Discover i dla ręcznych `.deb` |
 | Jeden edytor | **Kate**; KWrite to ten sam silnik, więc jest usunięty |
 | Notatki same się zapisują | aplikacja Notatnik: `~/Notatki/<Przedmiot>/RRRR-MM-DD.txt` |
@@ -28,11 +28,12 @@ sudo bash install.sh
 | Cichy wentylator | TLP `powersave`, bez turbo, thermald, bez indeksowania plików |
 | WiFi | NetworkManager z Kubuntu, oszczędzanie energii bez rozłączania |
 
-Na laptopie zostaje: pulpit Plasma, **Dolphin** (pliki), **Kate**, **Notatnik**,
-Okular (PDF), Gwenview (zdjęcia), Ark (archiwa), Spectacle (zrzuty ekranu),
-Ustawienia systemu i Discover (aktualizacje). Nie ma: poczty, kontaktów ani
-kalendarza KDE (Kontact, KMail, KOrganizer, Akonadi), żadnego odtwarzacza
-(Elisa, JuK, Dragon Player, VLC), gier, przeglądarki ani pakietu Office.
+W menu zostaje **cztery rzeczy**: pulpit Plasma, **Dolphin** (pliki), **Kate**
+i **Notatnik** (plus Ustawienia systemu i Discover, którym tylko aktualizuje się
+system). Nie ma nic więcej: żadnej poczty, kontaktów ani kalendarza KDE
+(Kontact, KMail, KOrganizer, Akonadi), żadnego odtwarzacza (Elisa, JuK, Dragon
+Player, VLC), żadnego podglądacza (Okular, Gwenview, Ark, Spectacle), żadnej
+lupy ekranowej, gier, przeglądarki ani pakietu Office.
 Pliki obsługuje Dolphin, nie GNOME Files — Nautilus ciągnąłby za sobą cały
 stos GTK i GNOME, czyli dokładnie ten balast, którego nie chcemy.
 
@@ -97,16 +98,16 @@ innym komputerze. Kopia zapasowa to skopiowanie folderu `~/Notatki`.
 ### Dysleksja
 
 Domyślnie: 15 pt, interlinia 160%, lekko rozstrzelone litery, tło w kolorze
-papieru (`#FCF8EC`), bez numerów linii. Program sam wybiera pierwszą dostępną
-czcionkę z listy: Atkinson Hyperlegible, OpenDyslexic, Lexend, Verdana,
-DejaVu Sans. Doinstalowanie czcionki:
+papieru (`#FCF8EC`), bez numerów linii i bez numerowania stron. Program sam
+wybiera pierwszą dostępną czcionkę z listy: Atkinson Hyperlegible,
+OpenDyslexic, Lexend, Verdana, DejaVu Sans. Doinstalowanie czcionki:
 
 ```sh
 sudo apt install fonts-atkinson-hyperlegible
 ```
 
-Dodatkowo instalator stawia `kmag` (lupa ekranowa) i wyłącza powiadomienia
-o dźwięku (bo dźwięku nie ma).
+Instalator wyłącza też migające powiadomienia systemu o dźwięku (bo dźwięku
+nie ma).
 
 ## Cichy wentylator
 
@@ -151,6 +152,9 @@ sudo apt update
   jest program do kontroli rodzicielskiej.
 - Nie instaluje pakietu Office. Notatki to czysty tekst; `.docx` otworzysz po
   `sudo apt install libreoffice-writer`.
+- Nie otwiera PDF-ów, zdjęć ani archiwów, bo nie ma Okulara, Gwenview ani Ark.
+  Gdy uczeń naprawdę tego potrzebuje, doinstaluj sam: `sudo apt install okular
+  gwenview ark spectacle` (blokada gier tego nie dotyczy).
 - Nie dotyka firmware'u ani BIOS-u, więc nie naprawi zepsutego sprzętu.
 
 ## Co jest w środku
