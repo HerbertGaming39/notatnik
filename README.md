@@ -20,20 +20,24 @@ sudo bash install.sh
 | Ubuntu z KDE | Kubuntu 26.04 LTS, Plasma 6.6, wsparcie do kwietnia 2029 |
 | Bez dźwięku | karta dźwiękowa się nie ładuje, brak PipeWire/PulseAudio, cisza w konsoli |
 | Bez snapów | `snapd` usunięty, `/snap` wyczyszczony, powrót zablokowany w apt |
-| Zero bloatu | zostają tylko pulpit, Dolphin, Kate i Notatnik; gry, poczta, kontakty, media, podglądacze i LibreOffice precz |
+| Zero bloatu | zostają pulpit, Dolphin, Kate, Notatnik, Okular i Gwenview (PDF-y, zdjęcia, druk); gry, poczta, kontakty, media i LibreOffice precz |
 | Bez gier | Steam, Lutris, Wine i paczki gier zablokowane w apt, Discover i dla ręcznych `.deb` |
 | Jeden edytor | **Kate**; KWrite to ten sam silnik, więc jest usunięty |
+| Drukuje | CUPS + panel Drukarki; druk z Kate, Okulara i Gwenview, także do pliku PDF |
+| Zrzuty ekranu | PrintScreen → Spectacle, `Shift+Print` cały pulpit, `Meta+Shift+Print` fragment |
 | Notatki same się zapisują | aplikacja Notatnik: `~/Notatki/<Przedmiot>/RRRR-MM-DD.txt` |
 | Dla dysleksji | duża czcionka, luźne linie, ciepłe tło, Atkinson Hyperlegible gdy jest |
 | Cichy wentylator | TLP `powersave`, bez turbo, thermald, bez indeksowania plików |
 | WiFi | NetworkManager z Kubuntu, oszczędzanie energii bez rozłączania |
 
-W menu zostaje **cztery rzeczy**: pulpit Plasma, **Dolphin** (pliki), **Kate**
-i **Notatnik** (plus Ustawienia systemu i Discover, którym tylko aktualizuje się
-system). Nie ma nic więcej: żadnej poczty, kontaktów ani kalendarza KDE
+W menu jest tylko to, co potrzebne do nauki: pulpit Plasma, **Dolphin**
+(pliki), **Kate**, **Notatnik**, a do materiałów od nauczyciela **Okular**
+(PDF-y i druk) i **Gwenview** (zdjęcia). Do tego Ustawienia systemu z panelem
+Drukarki, Discover (tylko aktualizacje) i Spectacle, który obsługuje
+PrintScreen. Nie ma nic więcej: żadnej poczty, kontaktów ani kalendarza KDE
 (Kontact, KMail, KOrganizer, Akonadi), żadnego odtwarzacza (Elisa, JuK, Dragon
-Player, VLC), żadnego podglądacza (Okular, Gwenview, Ark, Spectacle), żadnej
-lupy ekranowej, gier, przeglądarki ani pakietu Office.
+Player, VLC), gier, archiwów (Ark), lupy ekranowej, przeglądarki ani pakietu
+Office.
 Pliki obsługuje Dolphin, nie GNOME Files — Nautilus ciągnąłby za sobą cały
 stos GTK i GNOME, czyli dokładnie ten balast, którego nie chcemy.
 
@@ -143,18 +147,34 @@ sudo rm /etc/apt/preferences.d/50-notatnik-bez-gier \
 sudo apt update
 ```
 
+## PDF-y, zdjęcia, druk i zrzuty ekranu
+
+- **PDF** otwiera Okular: czyta, przewija, powiększa i **drukuje** (także
+dwustronnie, kilka stron na kartce i w skali).
+- **Zdjęcia** otwiera Gwenview: podgląd, obrót, pokaz slajdów i wydruk.
+- **Druk** to CUPS. Drukarkę podłączasz kablem USB albo przez WiFi:
+  Ustawienia systemu → Drukarki → „Dodaj drukarkę" — system sam znajdzie
+  urządzenie w sieci. Bez drukarki też się da: drukarka o nazwie **PDF**
+  zapisuje dokument do pliku PDF w folderze domowym.
+- **Notatkę** drukujesz z Kate przez `Ctrl+P`; Okular i Gwenview mają to samo
+  w menu.
+- **PrintScreen** to zrzut ekranu: klawisz otwiera Spectacle z wyborem trybu,
+  `Shift+Print` robi od razu cały pulpit, `Meta+Shift+Print` pozwala zaznaczyć
+  fragment. Zrzut zapisujesz przyciskiem „Zapisz" (domyślnie `~/Obrazy`).
+  Skróty zmienisz w Ustawieniach systemu → Klawiatura → Skróty klawiszowe.
+
 ## Czego ten zestaw nie robi
 
 - **Nie ma własnego ISO.** GitHub pozwala na plik do 2 GB w wydaniu, a obraz
-  Kubuntu ma 4,7 GB, więc zamiast podmieniać obraz dajemy instalator, który
-  działa na oficjalnym. Dzięki temu działa UEFI, Secure Boot i WiFi od razu.
+  Kubuntu ma 4,7 GiB (5 072 990 208 bajtów), więc zamiast podmieniać obraz
+  dajemy instalator, który działa na oficjalnym. Dzięki temu działa UEFI,
+  Secure Boot i WiFi od razu.
 - Nie szyfruje dysku, nie filtruje internetu i nie blokuje YouTube — to nie
   jest program do kontroli rodzicielskiej.
 - Nie instaluje pakietu Office. Notatki to czysty tekst; `.docx` otworzysz po
   `sudo apt install libreoffice-writer`.
-- Nie otwiera PDF-ów, zdjęć ani archiwów, bo nie ma Okulara, Gwenview ani Ark.
-  Gdy uczeń naprawdę tego potrzebuje, doinstaluj sam: `sudo apt install okular
-  gwenview ark spectacle` (blokada gier tego nie dotyczy).
+- Nie otwiera archiwów (zip, rar, 7z), bo nie ma Arka. Doinstaluj, gdy
+  potrzebne: `sudo apt install ark` (blokada gier tego nie dotyczy).
 - Nie dotyka firmware'u ani BIOS-u, więc nie naprawi zepsutego sprzętu.
 
 ## Co jest w środku
