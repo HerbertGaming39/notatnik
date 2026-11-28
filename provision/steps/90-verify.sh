@@ -28,6 +28,8 @@ kate_present()    { pkg_installed kate; }
 single_editor()   { pkg_installed kate && ! pkg_installed kwrite; }
 no_pim()          { ! pkg_installed kmail && ! pkg_installed kontact && ! pkg_installed akonadi-server; }
 no_media()        { ! pkg_installed elisa && ! pkg_installed dragonplayer && ! pkg_installed vlc && ! pkg_installed juk; }
+no_viewers()      { ! pkg_installed okular && ! pkg_installed gwenview && ! pkg_installed ark && ! pkg_installed spectacle; }
+no_magnifier()    { ! pkg_installed kmag; }
 files_present()   { pkg_installed dolphin; }
 games_pinned()    { grep -q 'Package: steam\*' /etc/apt/preferences.d/50-notatnik-bez-gier 2>/dev/null; }
 guard_ready()     { [ -x /usr/local/sbin/notatnik-guard ]; }
@@ -50,6 +52,8 @@ check "KDE Plasma jest" kde_present
 check "Kate jest jedynym edytorem" single_editor
 check "nie ma poczty, kontaktow ani Akonadi" no_pim
 check "nie ma odtwarzaczy mediow" no_media
+check "nie ma podgladaczy (Okular, Gwenview, Ark, Spectacle)" no_viewers
+check "nie ma lupy ekranowej" no_magnifier
 check "Dolphin jest menedzerem plikow" files_present
 check "Steam i gry zablokowane w apt/Discover" games_pinned
 check "blokada gier gotowa" guard_ready

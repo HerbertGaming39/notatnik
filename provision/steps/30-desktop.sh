@@ -1,5 +1,5 @@
 #!/bin/bash
-# Krok 3: pulpit. KDE Plasma, Dolphin, Kate - i nic wiecej.
+# Krok 3: pulpit. KDE Plasma + Kate, bez zbednych programow.
 set -euo pipefail
 
 # shellcheck source=../lib/common.sh
@@ -18,9 +18,9 @@ fi
 # KWrite to ten sam silnik, wiec drugi edytor to tylko balast - leci precz.
 apt_install kate
 apt_purge kwrite
-apt_install_optional kmag
 
 # Menedzer plikow zostaje Dolphin (KDE, bez ciagniecia GNOME i GTK).
+# Poza tym nic: uczen ma pisac notatki, nie klikac po programach.
 BLOAT="
 # poczta, kontakty, kalendarz, notatki KDE (Kontact i spolka)
 akregator kaddressbook kmail kontact korganizer knotes ktnef
@@ -32,6 +32,8 @@ vlc celluloid totem rhythmbox mpv smplayer parole
 xine-ui audacious clementine strawberry kaffeine kmplayer ffmpegthumbs
 # komunikatory i drobnica
 kdeconnect konversation hexchat kteatime
+# podgladacze: PDF, zdjecia, archiwa, zrzuty ekranu, lupa ekranowa
+okular gwenview ark spectacle kmag
 # gry
 kmahjongg kmines kpat ksudoku katomic kblackbox kblocks kbounce kbreakout
 kdiamond kfourinline kgoldrunner kigo killbots kiriki kjumpingcube klines
@@ -98,4 +100,4 @@ write_conf /etc/issue <<'EOF'
 Notatnik - laptop szkolny. Notatki: ~/Notatki
 EOF
 
-ok "pulpit gotowy (KDE + Dolphin + Kate)"
+ok "pulpit gotowy (KDE + Kate)"
