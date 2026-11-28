@@ -3,13 +3,20 @@
 ## 3.0.0
 
 Notatnik przestaje byc wlasnym systemem z terminalowym edytorem i staje sie
-zestawem na prawdziwym Ubuntu z KDE. Powod: poprzednie ISO nie uruchamialo sie
-na sprzecie ucznia, a skladany od zera obraz nie ma szans byc tak pewny jak
-oficjalny obraz Kubuntu.
+zestawem na prawdziwej dystrybucji z KDE (Debian albo Kubuntu). Powod:
+poprzednie ISO nie uruchamialo sie na sprzecie ucznia, a skladany od zera obraz
+nie ma szans byc tak pewny jak oficjalny obraz dystrybucji.
 
-- Baza: **Kubuntu 26.04 LTS** (Ubuntu + KDE Plasma 6.6, wsparcie do kwietnia
-  2029). Instalujesz normalny, oficjalny obraz (UEFI i BIOS), potem jedna
-  komenda: `sudo ./install.sh`.
+- Baza: **Debian 13 „trixie" z KDE Plasma 6.3** (domyslnie) albo **Kubuntu
+  26.04 LTS** (Plasma 6.6). Instalator rozpoznaje dystrybucje po
+  `/etc/os-release` i wybiera meta-pakiet pulpitu: `kde-plasma-desktop` na
+  Debianie, `kubuntu-desktop` na Kubuntu. Instalujesz normalny, oficjalny
+  obraz (UEFI i BIOS), potem jedna komenda: `sudo ./install.sh`.
+- Debian wygrywa rozmiarem: netinst to 795 MB (794 820 608 B), wiec miesci sie
+  w limicie GitHuba (2 GiB na plik w wydaniu), a snapow nie ma tam wcale —
+  krok `10-snap` tylko dopina przypinke apt. Kubuntu zostaje jako alternatywa.
+- Dolphin i Konsole instaluja sie teraz jawnie, bo na Debianie minimalny pulpit
+  nie zawsze je ciagnie; weryfikacja sprawdza takze terminal.
 - Bez snapow: `snapd` usuniety, `/snap` wyczyszczony, powrot zablokowany
   przypinka apt (`Pin-Priority: -1`). Zostaje tylko apt.
 - Cisza: karta dzwiekowa w ogole sie nie laduje (`blacklist snd*`, `install
@@ -55,6 +62,8 @@ oficjalny obraz Kubuntu.
   `A-`/`A+`, przelaczanie dni, `Ctrl+S`, `Ctrl+N`, `Ctrl+Q`.
 - `provision/install.sh` dziala tez w `--in-chroot`, wiec ten sam kod moze
   przygotowac obraz i pozniejsza instalacje.
+- CI sprawdza wykrywanie dystrybucji (Debian/Kubuntu) i robi `--dry-run`
+  zarowno na Ubuntu, jak i z podstawionym `/etc/os-release` Debiana.
 - Usuniety stary edytor terminalowy w C, jego ISO i projekt Code::Blocks.
   Wersja 2.1.0 zostaje w tagu `v2.1.0` i w starym wydaniu.
 

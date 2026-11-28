@@ -1,13 +1,19 @@
 # Notatnik
 
-Laptop szkolny dla ucznia z dysleksją: **Ubuntu z KDE**, bez dźwięku, bez snapów,
-bez gier, z cichym wentylatorem i jednym programem do pisania notatek, który
+Laptop szkolny dla ucznia z dysleksją: **KDE Plasma bez dźwięku, bez snapów,
+bez gier**, z cichym wentylatorem i jednym programem do pisania notatek, który
 zapisuje je sam w folderach przedmiotów.
 
-To nie jest własny system złożony od zera. To zestaw, który zamienia **oficjalne
-Kubuntu 26.04 LTS** w taki laptop jedną komendą. Poprzednia wersja projektu była
-własnym obrazem ISO i nie uruchamiała się na sprzęcie ucznia — oficjalny obraz
-Kubuntu uruchamia się wszędzie (UEFI i BIOS), a instalator tylko go dostraja.
+To nie jest własny system złożony od zera. To zestaw, który zamienia **oficjalny
+Debian 13** (albo Kubuntu 26.04 LTS) w taki laptop jedną komendą. Poprzednia
+wersja projektu była własnym obrazem ISO i nie uruchamiała się na sprzęcie
+ucznia — oficjalny obraz uruchamia się wszędzie (UEFI i BIOS), a instalator
+tylko go dostraja.
+
+Debian jest domyślnym wyborem, bo jego instalator waży **795 MB** i mieści się
+w limicie GitHuba (poniżej 2 GiB na plik w wydaniu), a snapów nie ma tam wcale.
+Kubuntu też działa: instalator sam rozpoznaje dystrybucję i wybiera właściwy
+meta-pakiet pulpitu.
 
 ```
 sudo bash install.sh
@@ -17,9 +23,9 @@ sudo bash install.sh
 
 | Wymaganie | Jak jest zrobione |
 | --- | --- |
-| Ubuntu z KDE | Kubuntu 26.04 LTS, Plasma 6.6, wsparcie do kwietnia 2029 |
+| KDE Plasma | Debian 13 „trixie" (Plasma 6.3, wsparcie do 2030) albo Kubuntu 26.04 LTS (Plasma 6.6, do 2029) |
 | Bez dźwięku | karta dźwiękowa się nie ładuje, brak PipeWire/PulseAudio, cisza w konsoli |
-| Bez snapów | `snapd` usunięty, `/snap` wyczyszczony, powrót zablokowany w apt |
+| Bez snapów | w Debianie snapów nie ma wcale; na Kubuntu `snapd` usunięty, `/snap` wyczyszczony, powrót zablokowany w apt |
 | Zero bloatu | zostają pulpit, Dolphin, Kate, Notatnik, Okular i Gwenview (PDF-y, zdjęcia, druk); gry, poczta, kontakty, media i LibreOffice precz |
 | Bez gier | Steam, Lutris, Wine i paczki gier zablokowane w apt, Discover i dla ręcznych `.deb` |
 | Jeden edytor | **Kate**; KWrite to ten sam silnik, więc jest usunięty |
@@ -29,7 +35,7 @@ sudo bash install.sh
 | Notatki same się zapisują | aplikacja Notatnik: `~/Notatki/<Przedmiot>/RRRR-MM-DD.txt` |
 | Dla dysleksji | duża czcionka, luźne linie, ciepłe tło, Atkinson Hyperlegible gdy jest |
 | Cichy wentylator | TLP `powersave`, bez turbo, thermald, bez indeksowania plików |
-| WiFi | NetworkManager z Kubuntu, oszczędzanie energii bez rozłączania |
+| WiFi | NetworkManager, oszczędzanie energii bez rozłączania |
 
 W menu jest tylko to, co potrzebne do nauki: pulpit Plasma, **Dolphin**
 (pliki), **Kate**, **Notatnik**, a do materiałów od nauczyciela **Okular**
@@ -44,14 +50,32 @@ stos GTK i GNOME, czyli dokładnie ten balast, którego nie chcemy.
 
 ## Instalacja
 
-Potrzebujesz laptopa x86_64 (8 GB RAM wystarczy) i pendrive'a 8 GB.
+Potrzebujesz laptopa x86_64 (8 GB RAM wystarczy) i pendrive'a 2 GB (Debian)
+albo 8 GB (Kubuntu).
 
-1. **Zainstaluj Kubuntu 26.04 LTS** z oficjalnego obrazu:
+### Debian 13 — zalecane, ISO 795 MB
+
+1. **Pobierz instalator sieciowy** (794 820 608 bajtów):
+   <https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso>
+   (SHA-256: `3770c7a54890f7574a68a8b402e553806a81d6bccfb379554caad3a9a857931e`).
+   Nagraj go na pendrive (`dd`, Rufus albo balenaEtcher) i uruchom laptopa z niego.
+2. W kroku **„Wybór oprogramowania"** odznacz „Debian desktop environment"
+   i „GNOME", a zaznacz **KDE Plasma**. Instalator dociągnie pakiety z sieci
+   (około 2 GB), więc w tym momencie laptop potrzebuje WiFi albo kabla.
+   Reszta instalacji jest zwykła: język polski, klawiatura, dysk, konto.
+3. Po instalacji przejdź do sekcji **W obu systemach** niżej.
+
+### Kubuntu 26.04 LTS — alternatywa
+
+1. **Zainstaluj Kubuntu** z oficjalnego obrazu:
    <https://cdimage.ubuntu.com/kubuntu/releases/26.04.1/release/kubuntu-26.04.1-desktop-amd64.iso>
    (SHA-256: `831e4d4bb85098339ba43d3502cd6619b27e76daf37246a084cd68a6413090b8`).
    Instalator sam poprosi o język polski, klawiaturę i WiFi — niczego nie
    trzeba podmieniać w obrazie.
-2. Po pierwszym zalogowaniu otwórz terminal (Konsole) i wpisz:
+
+### W obu systemach
+
+1. Po pierwszym zalogowaniu otwórz terminal (Konsole) i wpisz:
 
    ```sh
    sudo apt update
@@ -63,7 +87,7 @@ Potrzebujesz laptopa x86_64 (8 GB RAM wystarczy) i pendrive'a 8 GB.
 
    Bez `git`: pobierz repozytorium jako ZIP z GitHuba, rozpakuj i uruchom
    `sudo bash install.sh` w tym folderze.
-3. Wyloguj się i zaloguj ponownie (albo zrestartuj). Notatnik wstanie sam.
+2. Wyloguj się i zaloguj ponownie (albo zrestartuj). Notatnik wstanie sam.
 
 Instalacja trwa kilka minut i wymaga internetu (apt dociąga Kate, TLP i Qt).
 `--dry-run` nic nie zmienia, tylko pokazuje, co by zrobił.
@@ -186,13 +210,16 @@ niego laptopa.
   `sudo apt install libreoffice-writer`.
 - Nie otwiera archiwów (zip, rar, 7z), bo nie ma Arka. Doinstaluj, gdy
   potrzebne: `sudo apt install ark` (blokada gier tego nie dotyczy).
-- **Nie da się zrobić ISO 2 GB.** Oficjalny obraz Kubuntu ma 5,07 GB i nie
-  da się go „skompresować" instalatorem — plik jest taki, jaki wydało Ubuntu.
-  Mniejsze obrazy to osobna robota: `mini.iso` (ok. 200 MB, ale wymaga
-  internetu w trakcie instalacji) albo własny obraz z Cubic (2 GB da się
-  osiągnąć, tylko to powrót do obrazów składanych ręcznie — a właśnie taki
-  obraz nie chciał wystartować na laptopie ucznia). Dlatego zostajemy przy
-  oficjalnym.
+- **ISO 2 GB: z Debianem tak, z Kubuntu nie.** Instalator Debiana waży 795 MB
+  i mieści się w limicie GitHuba, ale pakiety pulpitu dociąga z sieci w trakcie
+  instalacji. Obraz Kubuntu ma 5,07 GB i nie da się go „skompresować" — plik
+  jest taki, jaki wydało Ubuntu. Własny obraz z Cubic zmieści się w 2 GB, ale to
+  powrót do obrazów składanych ręcznie, a właśnie taki obraz nie chciał
+  wystartować na laptopie ucznia.
+- **ISO nie leży w repozytorium.** Git blokuje pliki powyżej 100 MiB, więc obrazu
+  nie ma w repo — jest tylko link do oficjalnego serwera i suma SHA-256.
+  Wrzucanie cudzego ISO do wydania na GitHubie też nie jest dobrym pomysłem:
+  GitHub nie jest CDN-em i regulamin może to uznać za nadużycie.
 - Nie dotyka firmware'u ani BIOS-u, więc nie naprawi zepsutego sprzętu.
 
 ## Co jest w środku
@@ -200,7 +227,7 @@ niego laptopa.
 ```
 install.sh              wygodny start: sudo bash install.sh
 provision/install.sh    instalator: opcje i kolejność kroków
-provision/lib/          wspólne funkcje (apt, usługi, pliki)
+provision/lib/          wspólne funkcje (apt, usługi, pliki, wykrywanie dystrybucji)
 provision/steps/        10 snap, 20 dźwięk, 30 pulpit, 35 LocalSend,
                         40 gry, 50 wentylator, 60 aplikacja, 90 sprawdzenie
 app/notatnik.py         aplikacja: zapis, foldery, okno Qt
