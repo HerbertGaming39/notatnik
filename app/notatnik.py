@@ -18,6 +18,7 @@ import datetime as _dt
 import os
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 APP_NAME = "Notatnik"
@@ -421,7 +422,7 @@ class Notatnik(_QT_BASE):
         self.nb = Notebook(settings.root, settings=settings)
         self.dirty = False
         self.last_edit = _dt.datetime.now()
-        self._warned = False
+        self.shortcuts: list = []
 
         self.setWindowTitle(APP_NAME)
         self.resize(1024, 700)
@@ -519,19 +520,20 @@ class Notatnik(_QT_BASE):
         self.autosave.timeout.connect(self.on_tick)
         self.autosave.start()
 
-        QShortcut(QKeySequence("Ctrl+S"), self,
-                  activated=lambda: self.save_now(force=True))
-        QShortcut(QKeySequence("Ctrl+N"), self, activated=self.new_note)
-        QShortcut(QKeySequence("Ctrl+Q"), self, activated=self.close)
-        QShortcut(QKeySequence("Ctrl++"), self,
-                  activated=lambda: self.change_font(1))
-        QShortcut(QKeySequence("Ctrl+="), self,
-                  activated=lambda: self.change_font(1))
-        QShortcut(QKeySequence("Ctrl+-"), self,
-                  activated=lambda: self.change_font(-1))
+        self._shortcut("Ctrl+S", lambda: self.save_now(force=True))
+        self._shortcut("Ctrl+N", self.new_note)
+        self._shortcut("Ctrl+Q", self.close)
+        self._shortcut("Ctrl++", lambda: self.change_font(1))
+        self._shortcut("Ctrl+=", lambda: self.change_font(1))
+        self._shortcut("Ctrl+-", lambda: self.change_font(-1))
 
         self.reload_subjects()
         self.load_day()
+
+    def _shortcut(self, sequence: str, handler) -> None:
+        shortcut = QShortcut(QKeySequence(sequence), self)
+        shortcut.activated.connect(handler)
+        self.shortcuts.append(shortcut)
 
     # -- wyglad ------------------------------------------------------------
     def apply_look(self) -> None:
@@ -744,12 +746,15 @@ def qt_selftest() -> int:
         settings.save()
         app = QApplication([])
         window = Notatnik(settings)
+        window.show()
         window.editor.setPlainText("Notatka z testu.\nDruga linia.\n")
-        for _ in range(30):
+        # Autozapis to timer: trzeba dac mu prawdziwy czas, nie tylko processEvents.
+        deadline = time.monotonic() + 8
+        while time.monotonic() < deadline and not window.nb.saved_at:
             app.processEvents()
-            if window.nb.saved_at:
-                break
+            time.sleep(0.05)
         target = window.nb.path_for()
+        assert window.nb.saved_at, "autozapis nie zadzialal w 8 sekund"
         assert target.is_file(), f"brak pliku {target}"
         assert "Notatka z testu." in target.read_text(encoding="utf-8")
         window.close()
