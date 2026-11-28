@@ -33,11 +33,15 @@ oficjalny obraz Kubuntu.
 - **PrintScreen dziala**: Spectacle jest podpiety pod KGlobalAccel (`Print`
   otwiera okno, `Shift+Print` caly pulpit, `Meta+Shift+Print` zaznaczenie).
   KHotkeys nie jest uzywane, bo Plasma 6 je usunela.
+- **LocalSend**: nowy krok `35-localsend` instaluje oficjalny `.deb` z GitHuba
+  (wersja i architektura wybierane automatycznie: x86-64 i arm-64), wiec
+  zdjecia, PDF-y i notatki leca miedzy telefonem a laptopem po WiFi, bez kabla,
+  konta i chmury. Pobranie jest opcjonalne: bez internetu instalator leci dalej.
 - Usuwanie pakietow najpierw sprawdza (`apt-get -s purge`), czy nie zabierze
   czesci pulpitu KDE; jesli tak, pomija taki pakiet i mowi o tym glosno.
   Weryfikacja pilnuje teraz braku PIM, braku odtwarzaczy, braku lupy, tego, ze
-  Kate jest jedynym edytorem, ze dziala Okular, Gwenview, CUPS i skrot
-  PrintScreen.
+  Kate jest jedynym edytorem, ze dziala Okular, Gwenview, CUPS, LocalSend
+  i skrot PrintScreen.
 - Gry zablokowane na dwoch poziomach: przypinka apt (apt i Discover nie widza
   Steama, Lutris, Wine ani paczek gier) oraz zapora `notatnik-guard` dla recznie
   sciagnietych `.deb`. Wyjscie awaryjne opisane w `/etc/notatnik/README`.
