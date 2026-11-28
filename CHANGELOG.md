@@ -9,7 +9,7 @@ oficjalny obraz Kubuntu.
 
 - Baza: **Kubuntu 26.04 LTS** (Ubuntu + KDE Plasma 6.6, wsparcie do kwietnia
   2029). Instalujesz normalny, oficjalny obraz (UEFI i BIOS), potem jedna
-  komenda: `sudo bash install.sh`.
+  komenda: `sudo ./install.sh`.
 - Bez snapow: `snapd` usuniety, `/snap` wyczyszczony, powrot zablokowany
   przypinka apt (`Pin-Priority: -1`). Zostaje tylko apt.
 - Cisza: karta dzwiekowa w ogole sie nie laduje (`blacklist snd*`, `install
@@ -23,12 +23,13 @@ oficjalny obraz Kubuntu.
   (Elisa, JuK, Dragon Player, Kamoso, K3b, VLC, mpv, Totem, Rhythmbox,
   Audacious, Kaffeine), KDE Connect, IRC, KGet, KRDC/KRFB, Skanlite,
   KGpg/Kleopatra, KHelpCenter, KWrite, menedzer portfela i ekran powitalny.
-  Zostaje tylko to, co potrzebne do nauki: pulpit, Dolphin, Kate, Notatnik,
-  Okular, Gwenview, Ark i Spectacle.
+  Wylecialy tez podgladacze (Okular, Gwenview, Ark, Spectacle) i lupa
+  ekranowa `kmag`. W menu zostaje tylko minimum: pulpit, Dolphin, Kate
+  i Notatnik.
 - Usuwanie pakietow najpierw sprawdza (`apt-get -s purge`), czy nie zabierze
   czesci pulpitu KDE; jesli tak, pomija taki pakiet i mowi o tym glosno.
-  Weryfikacja pilnuje teraz braku PIM, braku odtwarzaczy i tego, ze Kate jest
-  jedynym edytorem.
+  Weryfikacja pilnuje teraz braku PIM, braku odtwarzaczy, braku podgladaczy,
+  braku lupy i tego, ze Kate jest jedynym edytorem.
 - Gry zablokowane na dwoch poziomach: przypinka apt (apt i Discover nie widza
   Steama, Lutris, Wine ani paczek gier) oraz zapora `notatnik-guard` dla recznie
   sciagnietych `.deb`. Wyjscie awaryjne opisane w `/etc/notatnik/README`.
@@ -37,8 +38,8 @@ oficjalny obraz Kubuntu.
   i oszczedzanie energii WiFi. Mniej ciepla to cichszy wentylator.
 - Nowa aplikacja **Notatnik** (Python + Qt): przedmiot = folder, dzien = plik,
   autozapis po 4 sekundach bezczynnosci, zapis atomowy, kopie w
-  `~/Notatki/.kopie` (ostatnie 20), duza czcionka, cieply papier, czcionka
-  przyjazna dysleksji (Atkinson Hyperlegible, gdy jest w systemie),
+  `~/Notatki/.kopie` (ostatnie 20), duza czcionka, cieply papier, tryb
+  cierpliwy dla dysleksji (Atkinson Hyperlegible, gdy jest w systemie),
   `A-`/`A+`, przelaczanie dni, `Ctrl+S`, `Ctrl+N`, `Ctrl+Q`.
 - `provision/install.sh` dziala tez w `--in-chroot`, wiec ten sam kod moze
   przygotowac obraz i pozniejsza instalacje.
