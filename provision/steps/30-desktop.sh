@@ -1,5 +1,5 @@
 #!/bin/bash
-# Krok 3: pulpit. KDE Plasma + Kate, bez zbednych programow.
+# Krok 3: pulpit. KDE Plasma, Dolphin, Kate - i nic wiecej.
 set -euo pipefail
 
 # shellcheck source=../lib/common.sh
@@ -14,26 +14,40 @@ else
   ok "KDE Plasma juz jest"
 fi
 
-# Jeden edytor tekstu. Kate: wiele notatek naraz, sesje, ten sam silnik co KWrite,
-# wiec KWrite nie wnosi nic nowego, a Kate lepiej znosi wiele przedmiotow.
+# Jeden edytor tekstu: Kate (wielu notatek naraz, sesje po crashu).
+# KWrite to ten sam silnik, wiec drugi edytor to tylko balast - leci precz.
 apt_install kate
+apt_purge kwrite
 apt_install_optional kmag
 
+# Menedzer plikow zostaje Dolphin (KDE, bez ciagniecia GNOME i GTK).
 BLOAT="
-akregator kaddressbook kmail kontact korganizer ktnef kdepim-addons
+# poczta, kontakty, kalendarz, notatki KDE (Kontact i spolka)
+akregator kaddressbook kmail kontact korganizer knotes ktnef
+kdepim-addons kdepim-runtime merkuro kalendar calindori zanshin
 akonadi-server akonadi-backend-mysql
-dragonplayer juk elisa k3b kamoso kdeconnect ktorrent
+# odtwarzacze i obrobka mediow
+dragonplayer juk elisa k3b kamoso ktorrent
+vlc celluloid totem rhythmbox mpv smplayer parole
+xine-ui audacious clementine strawberry kaffeine kmplayer ffmpegthumbs
+# komunikatory i drobnica
+kdeconnect konversation hexchat kteatime
+# gry
 kmahjongg kmines kpat ksudoku katomic kblackbox kblocks kbounce kbreakout
 kdiamond kfourinline kgoldrunner kigo killbots kiriki kjumpingcube klines
 klickety knetwalk kollision kshisen ksirk ksnakeduel kspaceduel ksquares
 ktuberling kubrick lskat palapeli picmi konquest kreversi bomber bovo
-granatier kapman kolf knavalbattle kteatime konversation hexchat
+granatier kapman kolf knavalbattle
 gnome-games aisleriot mahjongg gnome-mines gnome-sudoku quadrapassel
 swell-foop
 minetest supertuxkart supertux xonotic teeworlds 0ad
 thunderbird
+# edukacyjne zapchajdziury
 marble kgeography klettres kanagram khangman parley ktouch kalzium
 kstars step kwordquiz blinken kbruch kig
+# zbedne narzedzia KDE
+kget krfb krdc partitionmanager skanlite kwalletmanager
+kgpg kleopatra khelpcenter plasma-welcome kfind kmouth kmousetool
 "
 
 # shellcheck disable=SC2086
@@ -84,4 +98,4 @@ write_conf /etc/issue <<'EOF'
 Notatnik - laptop szkolny. Notatki: ~/Notatki
 EOF
 
-ok "pulpit gotowy (KDE + Kate)"
+ok "pulpit gotowy (KDE + Dolphin + Kate)"

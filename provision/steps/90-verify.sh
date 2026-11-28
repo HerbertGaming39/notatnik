@@ -25,6 +25,10 @@ no_sound_module() { [ -z "$(lsmod 2>/dev/null | awk '$1 ~ /^snd/ {print $1}')" ]
 sound_blocked()   { grep -q 'install snd_hda_intel /bin/true' /etc/modprobe.d/99-notatnik-cisza.conf 2>/dev/null; }
 kde_present()     { pkg_installed plasma-desktop || pkg_installed plasma-workspace; }
 kate_present()    { pkg_installed kate; }
+single_editor()   { pkg_installed kate && ! pkg_installed kwrite; }
+no_pim()          { ! pkg_installed kmail && ! pkg_installed kontact && ! pkg_installed akonadi-server; }
+no_media()        { ! pkg_installed elisa && ! pkg_installed dragonplayer && ! pkg_installed vlc && ! pkg_installed juk; }
+files_present()   { pkg_installed dolphin; }
 games_pinned()    { grep -q 'Package: steam\*' /etc/apt/preferences.d/50-notatnik-bez-gier 2>/dev/null; }
 guard_ready()     { [ -x /usr/local/sbin/notatnik-guard ]; }
 guard_hooked()    { grep -q 'notatnik-guard' /etc/apt/apt.conf.d/99-notatnik-guard 2>/dev/null; }
@@ -43,7 +47,10 @@ check "snap zablokowany w apt" snap_pinned
 check "zaden modul dzwieku nie jest zaladowany" no_sound_module
 check "karta dzwiekowa zablokowana na stale" sound_blocked
 check "KDE Plasma jest" kde_present
-check "Kate jest jedynym edytorem" kate_present
+check "Kate jest jedynym edytorem" single_editor
+check "nie ma poczty, kontaktow ani Akonadi" no_pim
+check "nie ma odtwarzaczy mediow" no_media
+check "Dolphin jest menedzerem plikow" files_present
 check "Steam i gry zablokowane w apt/Discover" games_pinned
 check "blokada gier gotowa" guard_ready
 check "blokada gier podpieta pod apt" guard_hooked

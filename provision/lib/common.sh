@@ -86,6 +86,29 @@ apt_install_optional() {
   done
 }
 
+# Pakiety, ktorych nie wolno zabrac przy okazji usuwania czegos innego.
+# Bez tego "zero bloatu" moze pewnego dnia usunac pol pulpitu.
+PROTECTED_PKGS='^(plasma-|kwin-|kdeplasma-|dolphin$|kate$|sddm$|systemsettings$|powerdevil$|xdg-desktop-portal|network-manager$|konsole$|discover$)'
+
+# Co apt naprawde usunalby razem z podanymi pakietami (symulacja).
+apt_would_remove() {
+  apt-get -s purge -q "$@" 2>/dev/null | awk '/^Remv /{print $2}'
+}
+
+# Usuwa jeden pakiet, ale tylko jesli nie pociagnie za soba pulpitu.
+apt_purge_one() {
+  local pkg="$1"
+  if apt_would_remove "$pkg" | grep -Eq "$PROTECTED_PKGS"; then
+    warn "pomijam $pkg - zabralby czesc pulpitu KDE"
+    return 0
+  fi
+  log "usuwam: $pkg"
+  DEBIAN_FRONTEND=noninteractive apt-get purge -y -q \
+    -o Dpkg::Options::=--force-confdef \
+    -o Dpkg::Options::=--force-confold "$pkg" \
+    || warn "nie udalo sie usunac $pkg"
+}
+
 # Usuwa tylko te pakiety z listy, ktore sa naprawde zainstalowane.
 apt_purge() {
   local pkg present=()
@@ -93,11 +116,18 @@ apt_purge() {
     pkg_installed "$pkg" && present+=("$pkg")
   done
   [ "${#present[@]}" -gt 0 ] || return 0
-  log "usuwam: ${present[*]}"
   if [ "$DRY_RUN" = 1 ]; then
     printf '    [dry-run] apt-get purge %s\n' "${present[*]}"
     return 0
   fi
+  if apt_would_remove "${present[@]}" | grep -Eq "$PROTECTED_PKGS"; then
+    warn "cala lista ruszylaby pulpit KDE - usuwam pakiet po pakiecie"
+    for pkg in "${present[@]}"; do
+      apt_purge_one "$pkg"
+    done
+    return 0
+  fi
+  log "usuwam: ${present[*]}"
   DEBIAN_FRONTEND=noninteractive apt-get purge -y -q \
     -o Dpkg::Options::=--force-confdef \
     -o Dpkg::Options::=--force-confold "${present[@]}"

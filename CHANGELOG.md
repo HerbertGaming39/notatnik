@@ -15,9 +15,20 @@ oficjalny obraz Kubuntu.
 - Cisza: karta dzwiekowa w ogole sie nie laduje (`blacklist snd*`, `install
   snd_hda_intel /bin/true`), usuniete PipeWire, WirePlumber, PulseAudio, ALSA
   utils, mikser KDE; wylaczony dzwonek konsoli. Nic nie ma jak zagrac dzwieku.
-- KDE Plasma i **Kate** jako jedyny edytor (KWrite to ten sam silnik, wiec nie
-  dublujemy programow). Usuniete gry, Kontact/Akonadi, torrent, odtwarzacze,
-  edukacyjne zapchajdziury i LibreOffice (`--keep-office` zostawia).
+- KDE Plasma i **Kate** jako jedyny edytor (KWrite usuniety, bo to ten sam
+  silnik). Usuniete gry, Kontact/Akonadi, torrent, odtwarzacze, edukacyjne
+  zapchajdziury i LibreOffice (`--keep-office` zostawia).
+- Zero bloatu, ciag dalszy: wylecialo cale KDE PIM (KMail, Kontact,
+  KOrganizer, KAddressBook, KNotes, Kalendar, Akonadi), wszystkie odtwarzacze
+  (Elisa, JuK, Dragon Player, Kamoso, K3b, VLC, mpv, Totem, Rhythmbox,
+  Audacious, Kaffeine), KDE Connect, IRC, KGet, KRDC/KRFB, Skanlite,
+  KGpg/Kleopatra, KHelpCenter, KWrite, menedzer portfela i ekran powitalny.
+  Zostaje tylko to, co potrzebne do nauki: pulpit, Dolphin, Kate, Notatnik,
+  Okular, Gwenview, Ark i Spectacle.
+- Usuwanie pakietow najpierw sprawdza (`apt-get -s purge`), czy nie zabierze
+  czesci pulpitu KDE; jesli tak, pomija taki pakiet i mowi o tym glosno.
+  Weryfikacja pilnuje teraz braku PIM, braku odtwarzaczy i tego, ze Kate jest
+  jedynym edytorem.
 - Gry zablokowane na dwoch poziomach: przypinka apt (apt i Discover nie widza
   Steama, Lutris, Wine ani paczek gier) oraz zapora `notatnik-guard` dla recznie
   sciagnietych `.deb`. Wyjscie awaryjne opisane w `/etc/notatnik/README`.

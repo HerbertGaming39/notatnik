@@ -20,13 +20,21 @@ sudo bash install.sh
 | Ubuntu z KDE | Kubuntu 26.04 LTS, Plasma 6.6, wsparcie do kwietnia 2029 |
 | Bez dźwięku | karta dźwiękowa się nie ładuje, brak PipeWire/PulseAudio, cisza w konsoli |
 | Bez snapów | `snapd` usunięty, `/snap` wyczyszczony, powrót zablokowany w apt |
-| Zero bloatu | zostają KDE, Kate i Notatnik; gry, Kontact, torrent, odtwarzacze i LibreOffice precz |
+| Zero bloatu | zostają pulpit, Dolphin, Kate i Notatnik; gry, poczta, kontakty, media i LibreOffice precz |
 | Bez gier | Steam, Lutris, Wine i paczki gier zablokowane w apt, Discover i dla ręcznych `.deb` |
-| Jeden edytor | **Kate** (KWrite to ten sam silnik, więc nie ma czego dublować) |
+| Jeden edytor | **Kate**; KWrite to ten sam silnik, więc jest usunięty |
 | Notatki same się zapisują | aplikacja Notatnik: `~/Notatki/<Przedmiot>/RRRR-MM-DD.txt` |
 | Dla dysleksji | duża czcionka, luźne linie, ciepłe tło, Atkinson Hyperlegible gdy jest |
 | Cichy wentylator | TLP `powersave`, bez turbo, thermald, bez indeksowania plików |
 | WiFi | NetworkManager z Kubuntu, oszczędzanie energii bez rozłączania |
+
+Na laptopie zostaje: pulpit Plasma, **Dolphin** (pliki), **Kate**, **Notatnik**,
+Okular (PDF), Gwenview (zdjęcia), Ark (archiwa), Spectacle (zrzuty ekranu),
+Ustawienia systemu i Discover (aktualizacje). Nie ma: poczty, kontaktów ani
+kalendarza KDE (Kontact, KMail, KOrganizer, Akonadi), żadnego odtwarzacza
+(Elisa, JuK, Dragon Player, VLC), gier, przeglądarki ani pakietu Office.
+Pliki obsługuje Dolphin, nie GNOME Files — Nautilus ciągnąłby za sobą cały
+stos GTK i GNOME, czyli dokładnie ten balast, którego nie chcemy.
 
 ## Instalacja
 
