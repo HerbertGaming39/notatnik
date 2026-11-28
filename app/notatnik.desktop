@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Notatnik
+GenericName=Notes
+GenericName[pl]=Notatki
+Comment=Notes that save themselves into subject folders
+Comment[pl]=Notatki, ktore zapisuja sie same w folderach przedmiotow
+Exec=notatnik
+Icon=accessories-text-editor
+Terminal=false
+Categories=Office;Education;Qt;
+Keywords=notatki;notes;szkola;uczen;
+StartupNotify=true

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Notatnik
+Comment=Notatnik startuje razem z pulpitem
+Exec=notatnik
+Icon=accessories-text-editor
+Terminal=false
+X-KDE-autostart-after=panel
+OnlyShowIn=KDE;
