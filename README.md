@@ -25,6 +25,7 @@ sudo bash install.sh
 | Jeden edytor | **Kate**; KWrite to ten sam silnik, więc jest usunięty |
 | Drukuje | CUPS + panel Drukarki; druk z Kate, Okulara i Gwenview, także do pliku PDF |
 | Zrzuty ekranu | PrintScreen → Spectacle, `Shift+Print` cały pulpit, `Meta+Shift+Print` fragment |
+| Pliki z telefonu | **LocalSend** — notatka, zdjęcie i PDF lecą po WiFi, bez kabla, konta i chmury |
 | Notatki same się zapisują | aplikacja Notatnik: `~/Notatki/<Przedmiot>/RRRR-MM-DD.txt` |
 | Dla dysleksji | duża czcionka, luźne linie, ciepłe tło, Atkinson Hyperlegible gdy jest |
 | Cichy wentylator | TLP `powersave`, bez turbo, thermald, bez indeksowania plików |
@@ -33,8 +34,8 @@ sudo bash install.sh
 W menu jest tylko to, co potrzebne do nauki: pulpit Plasma, **Dolphin**
 (pliki), **Kate**, **Notatnik**, a do materiałów od nauczyciela **Okular**
 (PDF-y i druk) i **Gwenview** (zdjęcia). Do tego Ustawienia systemu z panelem
-Drukarki, Discover (tylko aktualizacje) i Spectacle, który obsługuje
-PrintScreen. Nie ma nic więcej: żadnej poczty, kontaktów ani kalendarza KDE
+Drukarki, Discover (tylko aktualizacje), Spectacle (PrintScreen) i **LocalSend**
+(pliki z telefonu). Nie ma nic więcej: żadnej poczty, kontaktów ani kalendarza KDE
 (Kontact, KMail, KOrganizer, Akonadi), żadnego odtwarzacza (Elisa, JuK, Dragon
 Player, VLC), gier, archiwów (Ark), lupy ekranowej, przeglądarki ani pakietu
 Office.
@@ -163,6 +164,16 @@ dwustronnie, kilka stron na kartce i w skali).
   fragment. Zrzut zapisujesz przyciskiem „Zapisz" (domyślnie `~/Obrazy`).
   Skróty zmienisz w Ustawieniach systemu → Klawiatura → Skróty klawiszowe.
 
+## Pliki z telefonu (LocalSend)
+
+Uczeń nie potrzebuje kabla ani konta: w telefonie instaluje się darmowy
+**LocalSend** (Google Play, F-Droid albo App Store), laptop ma go z tego zestawu.
+Oba urządzenia w tej samej sieci WiFi → laptop widzi telefon i odwrotnie.
+Wysyłasz zdjęcie z tablicy, PDF od nauczyciela albo notatkę z telefonu.
+Nic nie idzie przez internet: pliki lecą bezpośrednio po WiFi, w obie strony.
+Gdy WiFi w szkole blokuje urządzenia, włącz hotspot w telefonie i podłącz do
+niego laptopa.
+
 ## Czego ten zestaw nie robi
 
 - **Nie ma własnego ISO.** GitHub pozwala na plik do 2 GB w wydaniu, a obraz
@@ -175,6 +186,13 @@ dwustronnie, kilka stron na kartce i w skali).
   `sudo apt install libreoffice-writer`.
 - Nie otwiera archiwów (zip, rar, 7z), bo nie ma Arka. Doinstaluj, gdy
   potrzebne: `sudo apt install ark` (blokada gier tego nie dotyczy).
+- **Nie da się zrobić ISO 2 GB.** Oficjalny obraz Kubuntu ma 5,07 GB i nie
+  da się go „skompresować" instalatorem — plik jest taki, jaki wydało Ubuntu.
+  Mniejsze obrazy to osobna robota: `mini.iso` (ok. 200 MB, ale wymaga
+  internetu w trakcie instalacji) albo własny obraz z Cubic (2 GB da się
+  osiągnąć, tylko to powrót do obrazów składanych ręcznie — a właśnie taki
+  obraz nie chciał wystartować na laptopie ucznia). Dlatego zostajemy przy
+  oficjalnym.
 - Nie dotyka firmware'u ani BIOS-u, więc nie naprawi zepsutego sprzętu.
 
 ## Co jest w środku
@@ -183,8 +201,8 @@ dwustronnie, kilka stron na kartce i w skali).
 install.sh              wygodny start: sudo bash install.sh
 provision/install.sh    instalator: opcje i kolejność kroków
 provision/lib/          wspólne funkcje (apt, usługi, pliki)
-provision/steps/        10 snap, 20 dźwięk, 30 pulpit, 40 gry,
-                        50 wentylator, 60 aplikacja, 90 sprawdzenie
+provision/steps/        10 snap, 20 dźwięk, 30 pulpit, 35 LocalSend,
+                        40 gry, 50 wentylator, 60 aplikacja, 90 sprawdzenie
 app/notatnik.py         aplikacja: zapis, foldery, okno Qt
 app/*.desktop           wpis w menu i autostart
 VERSION                 wersja zestawu
