@@ -35,6 +35,7 @@ print_ready()     { pkg_installed cups && pkg_installed print-manager; }
 print_service()   { systemctl is-enabled cups.service >/dev/null 2>&1; }
 screenshot_key()  { grep -q '^_launch=Print' "${TARGET_HOME:-/etc/skel}/.config/kglobalshortcutsrc" 2>/dev/null; }
 files_present()   { pkg_installed dolphin; }
+localsend_ready() { pkg_installed localsend; }
 games_pinned()    { grep -q 'Package: steam\*' /etc/apt/preferences.d/50-notatnik-bez-gier 2>/dev/null; }
 guard_ready()     { [ -x /usr/local/sbin/notatnik-guard ]; }
 guard_hooked()    { grep -q 'notatnik-guard' /etc/apt/apt.conf.d/99-notatnik-guard 2>/dev/null; }
@@ -58,6 +59,7 @@ check "nie ma poczty, kontaktow ani Akonadi" no_pim
 check "nie ma odtwarzaczy mediow" no_media
 check "nie ma lupy ekranowej" no_magnifier
 check "Dolphin jest menedzerem plikow" files_present
+check "LocalSend wysyla pliki z telefonu" localsend_ready
 check "PDF-y otwieraja sie w Okularze" pdf_ready
 check "zdjecia otwieraja sie w Gwenview" photos_ready
 check "drukowanie jest (CUPS + Drukarki)" print_ready
