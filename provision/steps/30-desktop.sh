@@ -32,8 +32,6 @@ vlc celluloid totem rhythmbox mpv smplayer parole
 xine-ui audacious clementine strawberry kaffeine kmplayer ffmpegthumbs
 # komunikatory i drobnica
 kdeconnect konversation hexchat kteatime
-# podgladacze: PDF, zdjecia, archiwa, zrzuty ekranu, lupa ekranowa
-okular gwenview ark spectacle kmag
 # gry
 kmahjongg kmines kpat ksudoku katomic kblackbox kblocks kbounce kbreakout
 kdiamond kfourinline kgoldrunner kigo killbots kiriki kjumpingcube klines
@@ -62,6 +60,36 @@ if [ "$KEEP_OFFICE" = 0 ]; then
 else
   warn "--keep-office: zostawiam LibreOffice"
 fi
+
+# PDF i zdjecia: uczen dostaje materialy jako PDF-y i zdjecia z telefonu.
+# Okular czyta PDF-y (i drukuje je), Gwenview oglada i drukuje zdjecia. Oba
+# otwieraja sie z Dolphina dwuklikiem. Spectacle jest silnikiem PrintScreenu
+# i jedynym dodatkiem w menu obok nich.
+apt_install okular gwenview spectacle
+apt_purge ark kmag
+
+# Drukowanie: CUPS, sterowniki i panel Drukarki w Ustawieniach systemu.
+# printer-driver-cups-pdf daje drukarke "PDF", czyli zapis notatki do pliku.
+apt_install cups print-manager printer-driver-gutenprint \
+            printer-driver-cups-pdf
+# cups-browsed tylko gdy jest w repozytorium: bez niego drukarki sieciowe
+# dodaje sie recznie po adresie, wiec jego brak nie psuje drukowania.
+apt_install_optional cups-browsed
+svc_on cups.service
+svc_on cups-browsed.service
+
+# PrintScreen robi zrzut ekranu. Plasma 6 nie ma juz KHotkeys (usuniete w 6.1),
+# wiec skrot ustawiamy tam, gdzie Plasma 6 go czyta - w KGlobalAccel.
+# Print = okno Spectacle z wyborem trybu, Shift+Print = caly pulpit od razu,
+# Meta+Shift+Print = zaznaczony fragment.
+skel_write .config/kglobalshortcutsrc <<'EOF'
+[org.kde.spectacle.desktop]
+ActiveWindowScreenShot=Meta+Print,Meta+Print,Capture Active Window
+FullScreenScreenShot=Shift+Print,Shift+Print,Capture Entire Desktop
+RectangularRegionScreenShot=Meta+Shift+Print,Meta+Shift+Print,Capture Rectangular Region
+_k_friendly_name=Spectacle
+_launch=Print,Print,Launch Spectacle
+EOF
 
 # Domyslny edytor tekstu: Kate (tylko jesli system nie ma wlasnego wyboru).
 if [ ! -e /etc/xdg/mimeapps.list ]; then
