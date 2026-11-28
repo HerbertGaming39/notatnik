@@ -23,13 +23,21 @@ oficjalny obraz Kubuntu.
   (Elisa, JuK, Dragon Player, Kamoso, K3b, VLC, mpv, Totem, Rhythmbox,
   Audacious, Kaffeine), KDE Connect, IRC, KGet, KRDC/KRFB, Skanlite,
   KGpg/Kleopatra, KHelpCenter, KWrite, menedzer portfela i ekran powitalny.
-  Wylecialy tez podgladacze (Okular, Gwenview, Ark, Spectacle) i lupa
-  ekranowa `kmag`. W menu zostaje tylko minimum: pulpit, Dolphin, Kate
-  i Notatnik.
+  Wylecialy tez archiwa (Ark) i lupa ekranowa `kmag`. W menu zostaje tylko
+  to, co potrzebne do nauki: pulpit, Dolphin, Kate, Notatnik, Okular (PDF-y)
+  i Gwenview (zdjecia).
+- Materialy i druk: **Okular** czyta i drukuje PDF-y, **Gwenview** oglada
+  i drukuje zdjecia, a **CUPS** z panelem Drukarki (Ustawienia systemu) obsluguje
+  drukarki USB i sieciowe; `printer-driver-cups-pdf` daje drukarke "PDF", wiec
+  notatke da sie zapisac do pliku bez zadnej drukarki.
+- **PrintScreen dziala**: Spectacle jest podpiety pod KGlobalAccel (`Print`
+  otwiera okno, `Shift+Print` caly pulpit, `Meta+Shift+Print` zaznaczenie).
+  KHotkeys nie jest uzywane, bo Plasma 6 je usunela.
 - Usuwanie pakietow najpierw sprawdza (`apt-get -s purge`), czy nie zabierze
   czesci pulpitu KDE; jesli tak, pomija taki pakiet i mowi o tym glosno.
-  Weryfikacja pilnuje teraz braku PIM, braku odtwarzaczy, braku podgladaczy,
-  braku lupy i tego, ze Kate jest jedynym edytorem.
+  Weryfikacja pilnuje teraz braku PIM, braku odtwarzaczy, braku lupy, tego, ze
+  Kate jest jedynym edytorem, ze dziala Okular, Gwenview, CUPS i skrot
+  PrintScreen.
 - Gry zablokowane na dwoch poziomach: przypinka apt (apt i Discover nie widza
   Steama, Lutris, Wine ani paczek gier) oraz zapora `notatnik-guard` dla recznie
   sciagnietych `.deb`. Wyjscie awaryjne opisane w `/etc/notatnik/README`.
