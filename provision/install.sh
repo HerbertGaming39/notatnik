@@ -98,8 +98,12 @@ fi
 log "krok: 60-notes"
 bash "$REPO_ROOT/provision/steps/60-notes.sh"
 
-log "sprawdzam efekt"
-bash "$REPO_ROOT/provision/steps/90-verify.sh"
+if [ "$DRY_RUN" = 1 ]; then
+  warn "tryb --dry-run: pomijam sprawdzenie systemu (nic nie zostalo zmienione)"
+else
+  log "sprawdzam efekt"
+  bash "$REPO_ROOT/provision/steps/90-verify.sh"
+fi
 
 printf '\n%sNotatnik %s gotowy.%s\n' "$C_GREEN" "$NOTATNIK_VERSION" "$C_RESET"
 cat <<'EOF'

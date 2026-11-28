@@ -34,7 +34,7 @@ jobs:
             provision/lib/common.sh provision/steps/*.sh
 
       - name: Plan instalacji (dry-run)
-        run: sudo bash install.sh --dry-run --keep-office || true
+        run: sudo bash install.sh --dry-run --keep-office
 
   app:
     name: Aplikacja Notatnik
